@@ -13,7 +13,7 @@
   },
   "servers": [
     {
-      "url": "https://connect-grow-copy-afe0bfdd.base44.app/api",
+      "url": "https://gov.jaqariz.com/api",
       "description": "🚀 Production API Server — JAQ OF ALL TRADES💰"
     }
   ],
