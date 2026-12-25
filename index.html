@@ -1,13 +1,2321 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="canonical" href="https://gov.jaqariz.com/" />
-    <title>JAQ OF ALL TRADES💰 — Electric Neon App</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAQ OF ALL TRADES💰</title>
+  <meta name="description" content="A vibrant online community for personal growth, featuring a creators site for various of business's" />
+  <meta name="theme-color" content="#06070d" />
+  <link rel="canonical" href="https://gov.jaqariz.com/" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-0: #05060c;
+      --bg-1: #0b0e1a;
+      --bg-2: #12172a;
+      --bg-3: #19203a;
+      --border: rgba(0, 245, 255, 0.18);
+      --border-strong: rgba(0, 245, 255, 0.45);
+      --text-1: #f8fafc;
+      --text-2: #a5b4cf;
+      --text-3: #64748b;
+      --cyan: #00f5ff;
+      --magenta: #ff2bd6;
+      --lime: #b8ff00;
+      --gold: #ffd600;
+      --purple: #9d4edd;
+      --danger: #ff3b6b;
+      --glow-cyan: 0 0 18px rgba(0, 245, 255, 0.35);
+      --glow-magenta: 0 0 18px rgba(255, 43, 214, 0.35);
+      --glow-lime: 0 0 18px rgba(184, 255, 0, 0.3);
+      --glow-gold: 0 0 18px rgba(255, 214, 0, 0.35);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --sidebar-w: 268px;
+      --topbar-h: 66px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: var(--bg-0); color: var(--text-1); font-family: 'Outfit', system-ui, -apple-system, sans-serif; overflow-x: hidden; }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 245, 255, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(255, 43, 214, 0.12), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(184, 255, 0, 0.08), transparent 42%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-0); }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 245, 255, 0.28); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 43, 214, 0.5); }
+
+    /* Layout */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: rgba(11, 14, 26, 0.92);
+      backdrop-filter: blur(18px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 40;
+      transition: transform 0.25s ease;
+    }
+
+    .brand-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta) 55%, var(--gold));
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #05060c;
+      box-shadow: var(--glow-cyan);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #fff, var(--cyan), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-2);
+      margin-top: 2px;
+    }
+
+    .nav-search-wrap {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .nav-search {
+      width: 100%;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      color: var(--text-1);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .nav-search:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(0, 245, 255, 0.16); }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 10px 24px;
+    }
+
+    .nav-group-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--text-3);
+      padding: 12px 10px 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+      margin-bottom: 2px;
+    }
+
+    .nav-item:hover {
+      background: rgba(0, 245, 255, 0.08);
+      color: var(--text-1);
+      border-color: rgba(0, 245, 255, 0.2);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(0, 245, 255, 0.18), rgba(255, 43, 214, 0.14));
+      color: #fff;
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 245, 255, 0.2);
+    }
+
+    .nav-icon { font-size: 16px; width: 22px; text-align: center; flex-shrink: 0; }
+    .nav-badge {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: rgba(255, 43, 214, 0.22);
+      color: var(--magenta);
+      border: 1px solid rgba(255, 43, 214, 0.5);
+    }
+    .nav-badge.live { background: rgba(255, 59, 107, 0.25); color: #ff6b8b; border-color: #ff3b6b; animation: pulse 1.8s infinite; }
+    .nav-badge.gold { background: rgba(255, 214, 0, 0.16); color: var(--gold); border-color: rgba(255, 214, 0, 0.5); }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+    /* Main Column */
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      height: var(--topbar-h);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(5, 6, 12, 0.86);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      gap: 12px;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .menu-btn {
+      display: none;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .page-title-bar {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .role-switcher {
+      display: flex;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .role-pill {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .role-pill.active {
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      color: #05060c;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .icon-btn {
+      position: relative;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      color: var(--text-1);
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--cyan); box-shadow: var(--glow-cyan); }
+
+    .cart-count {
+      background: var(--magenta);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+
+    .announcement-bar {
+      background: linear-gradient(90deg, rgba(0, 245, 255, 0.14), rgba(255, 43, 214, 0.16), rgba(184, 255, 0, 0.12));
+      border-bottom: 1px solid rgba(0, 245, 255, 0.25);
+      padding: 8px 22px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Main Content */
+    .content {
+      padding: 24px 26px 90px;
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Cards & Surfaces */
+    .hero-banner {
+      position: relative;
+      border-radius: 20px;
+      padding: 28px;
+      background: linear-gradient(135deg, rgba(0, 245, 255, 0.14), rgba(18, 23, 42, 0.95) 45%, rgba(255, 43, 214, 0.18));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(0, 245, 255, 0.05);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .hero-banner h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .neon-text {
+      background: linear-gradient(90deg, var(--cyan), #fff 45%, var(--magenta) 80%, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-banner p { color: var(--text-2); font-size: 15px; max-width: 720px; line-height: 1.55; }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    .card {
+      background: rgba(18, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
+    }
+    .card:hover { border-color: rgba(0, 245, 255, 0.4); }
+    .card.interactive:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), var(--glow-cyan); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .split-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      color: #05060c;
+      box-shadow: var(--glow-cyan);
+    }
+    .btn-primary:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn-lime {
+      background: var(--lime);
+      color: #05060c;
+      box-shadow: var(--glow-lime);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #ff9e00);
+      color: #05060c;
+      box-shadow: var(--glow-gold);
+    }
+    .btn-ghost {
+      background: var(--bg-2);
+      border-color: var(--border);
+      color: var(--text-1);
+    }
+    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn-danger {
+      background: rgba(255, 59, 107, 0.15);
+      border-color: rgba(255, 59, 107, 0.5);
+      color: #ff6b8b;
+    }
+    .btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+
+    /* Form Controls */
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-2); margin-bottom: 6px; }
+    .input, .textarea, .select {
+      width: 100%;
+      background: var(--bg-1);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      color: var(--text-1);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 245, 255, 0.14);
+    }
+    .textarea { min-height: 92px; resize: vertical; }
+
+    /* Tags & Chips */
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip {
+      padding: 6px 13px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--bg-2);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip.active, .chip:hover {
+      border-color: var(--cyan);
+      color: #05060c;
+      background: var(--cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: rgba(0, 245, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 245, 255, 0.35);
+    }
+    .tag.magenta { background: rgba(255, 43, 214, 0.14); color: var(--magenta); border-color: rgba(255, 43, 214, 0.4); }
+    .tag.lime { background: rgba(184, 255, 0, 0.14); color: var(--lime); border-color: rgba(184, 255, 0, 0.4); }
+    .tag.gold { background: rgba(255, 214, 0, 0.14); color: var(--gold); border-color: rgba(255, 214, 0, 0.4); }
+
+    /* Stat Cards */
+    .stat-card {
+      background: linear-gradient(160deg, rgba(18, 23, 42, 0.9), rgba(11, 14, 26, 0.95));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+    }
+    .stat-label { font-size: 12px; color: var(--text-2); font-weight: 600; }
+    .stat-value { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 800; margin-top: 4px; color: var(--cyan); }
+    .stat-card.magenta .stat-value { color: var(--magenta); }
+    .stat-card.lime .stat-value { color: var(--lime); }
+    .stat-card.gold .stat-value { color: var(--gold); }
+
+    /* Feed Post */
+    .post-card { margin-bottom: 16px; }
+    .post-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      color: #05060c;
+      flex-shrink: 0;
+    }
+    .post-author { font-weight: 700; font-size: 15px; }
+    .post-meta { font-size: 12px; color: var(--text-3); }
+    .post-body { font-size: 15px; line-height: 1.6; color: var(--text-1); margin-bottom: 14px; white-space: pre-wrap; }
+    .post-actions { display: flex; gap: 10px; border-top: 1px solid rgba(255,255,255,0.06); padding-top: 12px; flex-wrap: wrap; }
+    .action-btn {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text-2);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-btn:hover, .action-btn.active { border-color: var(--cyan); color: var(--cyan); background: rgba(0,245,255,0.08); }
+
+    .comments-box { margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.1); }
+    .comment-item { background: var(--bg-1); padding: 9px 12px; border-radius: 10px; margin-bottom: 8px; font-size: 13px; }
+    .comment-form { display: flex; gap: 8px; margin-top: 8px; }
+
+    /* Chat / Messages / Holy AI */
+    .chat-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 16px;
+      min-height: 520px;
+    }
+    .chat-list { display: flex; flex-direction: column; gap: 8px; }
+    .chat-thread-btn {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: left;
+      color: var(--text-1);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chat-thread-btn.active { border-color: var(--cyan); background: rgba(0, 245, 255, 0.12); }
+    .chat-panel { display: flex; flex-direction: column; height: 540px; }
+    .chat-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 14px 4px; }
+    .bubble {
+      max-width: 78%;
+      padding: 11px 15px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .bubble.them { align-self: flex-start; background: var(--bg-3); border: 1px solid var(--border); }
+    .bubble.me { align-self: flex-end; background: linear-gradient(135deg, rgba(0,245,255,0.22), rgba(255,43,214,0.22)); border: 1px solid var(--cyan); }
+    .bubble-meta { font-size: 10.5px; color: var(--text-3); margin-top: 4px; }
+    .chat-input-row { display: flex; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+    /* Music Player Bar */
+    .music-bar {
+      position: fixed;
+      bottom: 14px;
+      left: calc(var(--sidebar-w) + 18px);
+      right: 18px;
+      z-index: 35;
+      background: rgba(11, 14, 26, 0.94);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--cyan);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.6), var(--glow-cyan);
+      border-radius: 16px;
+      padding: 10px 18px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .music-bar.visible { display: flex; }
+
+    /* Drawer / Modal */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 4, 10, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--bg-1);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7), var(--glow-cyan);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .close-btn {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      color: var(--text-1);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      top: 78px;
+      right: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      background: var(--bg-2);
+      border: 1px solid var(--cyan);
+      box-shadow: var(--glow-cyan);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Responsive */
+    .sidebar-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 38; }
+    @media (max-width: 980px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .main-wrap { margin-left: 0; }
+      .menu-btn { display: inline-grid; place-items: center; }
+      .music-bar { left: 14px; right: 14px; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-layout, .chat-shell { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .content { padding: 16px 14px 96px; }
+      .topbar { padding: 0 12px; }
+      .role-switcher { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header" id="brandHomeBtn">
+        <div class="brand-logo">JQ</div>
+        <div>
+          <div class="brand-title" id="sidebarBrandName">JAQ OF ALL TRADES💰</div>
+          <div class="brand-sub" id="sidebarDomain">gov.jaqariz.com</div>
+        </div>
+      </div>
+      <div class="nav-search-wrap">
+        <input type="text" class="nav-search" id="navSearch" placeholder="Filter pages (e.g. Music, Store, Law)..." />
+      </div>
+      <nav class="nav-scroll" id="sidebarNav"></nav>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+          <div class="page-title-bar" id="topbarTitle">Feed</div>
+        </div>
+        <div class="topbar-right">
+          <div class="role-switcher" title="Switch demo role to test Guest, Member, and Admin views">
+            <button class="role-pill" data-role="guest">Guest</button>
+            <button class="role-pill" data-role="member">Member</button>
+            <button class="role-pill" data-role="admin">Admin</button>
+          </div>
+          <button class="icon-btn" id="openCartBtn">🛒 Cart <span class="cart-count" id="cartCount">0</span></button>
+          <button class="icon-btn" id="authBtn">👤 Sign In</button>
+        </div>
+      </header>
+
+      <div class="announcement-bar" id="announcementBar">
+        <span id="announcementText">⚡ Welcome to gov.jaqariz.com • JAQ OF ALL TRADES💰 — Community, Music, Coaching, Store, Car Services, Jobs & more.</span>
+        <button class="btn btn-sm btn-ghost" id="quickInstallBtn">📲 Install App</button>
+      </div>
+
+      <main class="content" id="appContent"></main>
+    </div>
+  </div>
+
+  <!-- Persistent Mini Music Player -->
+  <div class="music-bar" id="musicBar">
+    <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+      <div class="brand-logo" style="width:38px;height:38px;font-size:15px;">🎵</div>
+      <div style="min-width:0;">
+        <div id="playerTrackTitle" style="font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Amazed</div>
+        <div id="playerTrackArtist" style="font-size:11.5px;color:var(--text-2);">Jaqariz • JAQARIZ RECORDS</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="btn btn-sm btn-ghost" id="playerPrevBtn">⏮</button>
+      <button class="btn btn-sm btn-primary" id="playerPlayBtn">⏸ Pause</button>
+      <button class="btn btn-sm btn-ghost" id="playerNextBtn">⏭</button>
+      <button class="btn btn-sm btn-ghost" id="playerCloseBtn">✕</button>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div class="overlay" id="modalOverlay">
+    <div class="modal" id="modalBox">
+      <div class="modal-head">
+        <h2 id="modalTitle" style="font-family:'Space Grotesk',sans-serif;font-size:20px;">Modal</h2>
+        <button class="close-btn" id="modalCloseBtn">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    /* =========================================================================
+       DOMAIN & BRAND CONFIGURATION
+       Edit these defaults anytime before deploying to your custom domain,
+       or update them live inside Account Settings -> Domain & API Setup.
+    ========================================================================= */
+    const DEFAULT_CONFIG = {
+      brandName: "JAQ OF ALL TRADES💰",
+      tagline: "A vibrant online community for personal growth, featuring a creators site for various of business's",
+      domain: "gov.jaqariz.com",
+      contactEmail: "ceo@jaqariz.com",
+      secondaryEmail: "MAFIA@JAQARIZ.COM",
+      apiBaseUrl: "", // Optional: e.g. https://connect-grow-copy-afe0bfdd.base44.app/api or your future custom backend
+      announcement: "⚡ Welcome to gov.jaqariz.com • JAQ OF ALL TRADES💰 — Community, Music, Coaching, Store, Car Services, Jobs & more."
+    };
+
+    const STORAGE_KEY = "jaq_of_all_trades_state_v1";
+
+    const NAV_GROUPS = [
+      {
+        label: "Community",
+        items: [
+          { id: "feed", label: "Feed", icon: "⚡", route: "/feed" },
+          { id: "explore", label: "Explore", icon: "🧭", route: "/explore" },
+          { id: "groups", label: "Groups", icon: "👥", route: "/groups" },
+          { id: "messages", label: "Messages", icon: "💬", route: "/messages", badge: "2" },
+          { id: "live", label: "Live", icon: "🔴", route: "/live", badge: "LIVE", badgeClass: "live" }
+        ]
+      },
+      {
+        label: "Music & Creators",
+        items: [
+          { id: "music", label: "Music", icon: "🎵", route: "/music" },
+          { id: "music-engineering", label: "Music Engineering", icon: "🎚️", route: "/music-engineering" },
+          { id: "creator-studio", label: "Creator Studio", icon: "🎬", route: "/creator-studio" }
+        ]
+      },
+      {
+        label: "Growth & A.I.",
+        items: [
+          { id: "events", label: "Events", icon: "📅", route: "/events" },
+          { id: "coaching", label: "Coaching", icon: "🎯", route: "/coaching" },
+          { id: "holy-ai", label: "Holy A.I.", icon: "✨", route: "/holy-ai", badge: "AI" },
+          { id: "mr-mafia", label: "Mr. Mafia", icon: "👑", route: "/mr-mafia", badge: "VIP", badgeClass: "gold" }
+        ]
+      },
+      {
+        label: "Business & Services",
+        items: [
+          { id: "marketplace", label: "Store", icon: "🛍️", route: "/marketplace" },
+          { id: "car-services", label: "Car Services", icon: "🚗", route: "/car-services" },
+          { id: "jaqariz-jobs", label: "Jaqariz Jobs", icon: "💼", route: "/jaqariz-jobs" },
+          { id: "law", label: "Law", icon: "⚖️", route: "/law" },
+          { id: "vault", label: "Vault", icon: "🔐", route: "/vault", badge: "VIP", badgeClass: "gold" },
+          { id: "wwp", label: "WWP", icon: "🌐", route: "/wwp" }
+        ]
+      },
+      {
+        label: "Account & Admin",
+        items: [
+          { id: "profile", label: "Profile", icon: "👤", route: "/profile" },
+          { id: "account-settings", label: "Account Settings", icon: "⚙️", route: "/account-settings" },
+          { id: "admin-dashboard", label: "Admin Dashboard", icon: "🛡️", route: "/admin-dashboard", adminOnly: true },
+          { id: "moderation", label: "Moderation", icon: "🚦", route: "/moderation", adminOnly: true },
+          { id: "community-guidelines", label: "Community Guidelines", icon: "📜", route: "/community-guidelines" },
+          { id: "contact-us", label: "Contact Us", icon: "✉️", route: "/contact-us" },
+          { id: "install", label: "Install App", icon: "📲", route: "/install" }
+        ]
+      }
+    ];
+
+    function defaultState() {
+      return {
+        config: { ...DEFAULT_CONFIG },
+        role: "member", // "guest" | "member" | "admin"
+        user: {
+          name: "Jakaris",
+          handle: "@jaqariz",
+          email: "ceo@jaqariz.com",
+          bio: "Founder of JAQARIZ Records & JAQ OF ALL TRADES💰. Building community, music, and multiple businesses under one roof.",
+          location: "East Coast, USA"
+        },
+        posts: [
+          {
+            id: "p1",
+            author: "Jakaris",
+            handle: "@jaqariz",
+            badge: "Founder",
+            category: "Personal Growth",
+            time: "2h ago",
+            text: "Welcome to the new JAQ OF ALL TRADES💰 hub! Everything we build—music, coaching, Bible study, store drops, car services, jobs, and creator tools—lives right here. Drop a comment and introduce your business!",
+            likes: 28,
+            liked: false,
+            flagged: false,
+            comments: [
+              { author: "Marcus T.", text: "Love the electric neon energy! Ready for this week's live session." }
+            ]
+          },
+          {
+            id: "p2",
+            author: "JAQARIZ Records",
+            handle: "@jaqarizrecords",
+            badge: "Music",
+            category: "Music",
+            time: "5h ago",
+            text: "Spinning 'Amazed' from INTIMACY THE 3RD - EP in the Music tab right now. Need mixing or mastering for your next single? Book a slot in Music Engineering.",
+            likes: 19,
+            liked: false,
+            flagged: false,
+            comments: []
+          },
+          {
+            id: "p3",
+            author: "Coach Elena",
+            handle: "@elena_growth",
+            badge: "Coach",
+            category: "Faith & Study",
+            time: "1d ago",
+            text: "Reminder: Tonight's Live Bible Study & Personal Growth Q&A starts at 8:00 PM EST. RSVP in the Events tab so you get the calendar invite.",
+            likes: 34,
+            liked: true,
+            flagged: false,
+            comments: []
+          }
+        ],
+        groups: [
+          { id: "g1", name: "MAF1A Personal Growth", members: 342, category: "Growth", joined: true, desc: "Daily accountability, mindset shifts, and uncensored real talk for leveling up.", posts: ["What is one goal you are locking in before the week ends?"] },
+          { id: "g2", name: "Bible Study & Faith Circle", members: 218, category: "Faith", joined: true, desc: "Engaging weekly scripture breakdowns, prayer requests, and fellowship.", posts: ["Tonight's reading: Proverbs 3:5-6 — share what stood out to you."] },
+          { id: "g3", name: "JAQARIZ Music Creators", members: 164, category: "Music", joined: false, desc: "Artists, producers, and audio engineers sharing beats, stems, and release strategies.", posts: ["Drop your latest 30-second mix preview for feedback."] },
+          { id: "g4", name: "Multi-Business Founders", members: 129, category: "Business", joined: false, desc: "Entrepreneurs building e-commerce, service businesses, and side hustles.", posts: ["How are you automating client bookings this month?"] }
+        ],
+        threads: [
+          {
+            id: "t1",
+            name: "Mr. Mafia VIP Desk",
+            handle: "@mrmafia",
+            unread: 1,
+            messages: [
+              { from: "them", text: "Welcome to the direct inbox. Reach out anytime for collaborations or coaching.", time: "10:14 AM" }
+            ]
+          },
+          {
+            id: "t2",
+            name: "Jay Chat (Community Lounge)",
+            handle: "#jay-chat",
+            unread: 1,
+            messages: [
+              { from: "them", text: "Who's tuning in for the Live Relay stream tonight?", time: "2:40 PM" }
+            ]
+          },
+          {
+            id: "t3",
+            name: "Studio Engineering Team",
+            handle: "@jaqariz_audio",
+            unread: 0,
+            messages: [
+              { from: "them", text: "Send over your WAV stems whenever you're ready for mixing.", time: "Yesterday" }
+            ]
+          }
+        ],
+        liveChat: [
+          { author: "Jakaris", text: "We are live! Drop your questions in the chat." },
+          { author: "Devon R.", text: "Audio sounds super crisp 🔥" }
+        ],
+        tracks: [
+          { id: "tr1", title: "Amazed", artist: "Jaqariz", album: "INTIMACY THE 3RD - EP", duration: "3:18", bpm: 96, freq: [220, 277.18, 329.63, 440] },
+          { id: "tr2", title: "Neon Crown (Studio Preview)", artist: "JAQARIZ Records", album: "Vault Sessions", duration: "2:54", bpm: 124, freq: [196, 246.94, 293.66, 392] },
+          { id: "tr3", title: "Midnight Hustle (Instrumental)", artist: "JAQARIZ Records", album: "Creator Beats Vol. 1", duration: "3:42", bpm: 108, freq: [174.61, 220, 261.63, 349.23] }
+        ],
+        events: [
+          { id: "e1", title: "Live Personal Coaching & Q&A", date: "2026-12-28", time: "7:00 PM EST", host: "Jakaris", type: "Coaching", rsvped: false, desc: "Interactive strategy session covering personal discipline, brand building, and scaling multiple streams." },
+          { id: "e2", title: "Engaging Bible Study Live", date: "2026-12-30", time: "8:00 PM EST", host: "Faith Circle", type: "Bible Study", rsvped: true, desc: "Open-floor scripture study with live prayer and community discussion." },
+          { id: "e3", title: "JAQARIZ Records Listening Party", date: "2027-01-04", time: "9:00 PM EST", host: "JAQARIZ Records", type: "Music", rsvped: false, desc: "First listen to upcoming singles, live mix breakdown, and artist shoutouts." }
+        ],
+        products: [
+          { id: "pr1", name: "JAQ OF ALL TRADES Neon Hoodie", price: 65, category: "Merch", type: "Marketplace", badge: "Best Seller", desc: "Heavyweight black fleece with electric cyan & gold puff print." },
+          { id: "pr2", name: "The Multi-Trade Playbook (Ebook)", price: 24, category: "Ebook", type: "Ebook Store", badge: "Instant PDF", desc: "Step-by-step blueprint for launching music, coaching, and service businesses simultaneously." },
+          { id: "pr3", name: "Faith & Focus 30-Day Journal (Ebook)", price: 18, category: "Ebook", type: "Ebook Store", badge: "New", desc: "Daily scripture prompts, goal trackers, and personal growth reflections." },
+          { id: "pr4", name: "JAQARIZ Signature Snapback", price: 34, category: "Merch", type: "Marketplace", badge: "Limited", desc: "Structured crown with embroidered JQ gold emblem." },
+          { id: "pr5", name: "Creator Vocal Preset Pack", price: 49, category: "Digital", type: "Marketplace", badge: "Pro Audio", desc: "Radio-ready vocal chains engineered by JAQARIZ Records." }
+        ],
+        jobs: [
+          { id: "j1", title: "Audio Mixing Assistant", company: "JAQARIZ Records", type: "Remote / Gig", pay: "$35–$55/hr", desc: "Assist with vocal comping, stem prep, and session organization for client releases." },
+          { id: "j2", title: "Short-Form Video Editor", company: "JAQ Creator Studio", type: "Remote", pay: "$1,500/mo", desc: "Cut high-energy vertical clips from live coaching sessions and music releases." },
+          { id: "j3", title: "Mobile Auto Detailer", company: "JAQARIZ Car Services", type: "On-site", pay: "$25–$40/hr + Tips", desc: "Interior/exterior luxury detailing for scheduled local appointments." }
+        ],
+        holyAiHistory: [
+          { from: "them", text: "Peace and blessings! I'm Holy A.I. — ask me for scripture encouragement, Bible study notes, or personal growth guidance.", time: "Now" }
+        ],
+        cart: [],
+        orders: [],
+        bookings: [],
+        applications: [],
+        contactMessages: [],
+        vaultUnlocked: ["v1"]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed, config: { ...DEFAULT_CONFIG, ...(parsed.config || {}) } };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let currentPage = "feed";
+    let activeThreadId = state.threads[0]?.id || "t1";
+    let activeGroupId = null;
+    let storeFilter = "All";
+    let feedFilter = "All";
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function toast(msg) {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    /* =========================================================================
+       WEB AUDIO SYNTH PLAYER (Works 100% offline for instant testing!)
+    ========================================================================= */
+    const audioEngine = {
+      ctx: null,
+      timer: null,
+      playing: false,
+      trackIndex: 0,
+      step: 0,
+      play(index) {
+        if (typeof index === "number") this.trackIndex = index;
+        this.stopAudio();
+        const track = state.tracks[this.trackIndex];
+        if (!track) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!this.ctx) this.ctx = new AudioCtx();
+          if (this.ctx.state === "suspended") this.ctx.resume();
+          this.playing = true;
+          this.step = 0;
+          const intervalMs = Math.round((60 / track.bpm) * 500);
+          const triggerNote = () => {
+            if (!this.playing || !this.ctx) return;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            const freq = track.freq[this.step % track.freq.length];
+            osc.type = this.step % 2 === 0 ? "triangle" : "sine";
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+            gain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.35);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start();
+            osc.stop(this.ctx.currentTime + 0.38);
+            this.step++;
+          };
+          triggerNote();
+          this.timer = setInterval(triggerNote, intervalMs);
+        } catch (e) {
+          this.playing = true;
+        }
+        this.updateBar();
+      },
+      pause() {
+        this.stopAudio();
+        this.updateBar();
+      },
+      toggle() {
+        if (this.playing) this.pause();
+        else this.play(this.trackIndex);
+      },
+      stopAudio() {
+        this.playing = false;
+        if (this.timer) { clearInterval(this.timer); this.timer = null; }
+      },
+      updateBar() {
+        const bar = document.getElementById("musicBar");
+        const track = state.tracks[this.trackIndex];
+        if (!track) return;
+        bar.classList.add("visible");
+        document.getElementById("playerTrackTitle").textContent = track.title;
+        document.getElementById("playerTrackArtist").textContent = `${track.artist} • ${track.album}`;
+        document.getElementById("playerPlayBtn").textContent = this.playing ? "⏸ Pause" : "▶ Play";
+      }
+    };
+
+    /* =========================================================================
+       NAVIGATION & SHELL
+    ========================================================================= */
+    function navigate(pageId) {
+      currentPage = pageId;
+      activeGroupId = null;
+      if (window.location.hash !== "#" + pageId) {
+        history.replaceState(null, "", "#" + pageId);
+      }
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop").classList.remove("open");
+      renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderBrandAndTopbar() {
+      document.title = `${currentPage === "admin-dashboard" ? "THE HOLY MAFIA" : state.config.brandName}`;
+      document.getElementById("sidebarBrandName").textContent = state.config.brandName;
+      document.getElementById("sidebarDomain").textContent = state.config.domain;
+      document.getElementById("announcementText").textContent = state.config.announcement;
+
+      const allNav = NAV_GROUPS.flatMap(g => g.items);
+      const activeNav = allNav.find(i => i.id === currentPage);
+      document.getElementById("topbarTitle").textContent = activeNav ? `${activeNav.icon} ${activeNav.label}` : state.config.brandName;
+
+      document.querySelectorAll(".role-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.role === state.role);
+      });
+
+      const cartQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cartCount").textContent = cartQty;
+
+      const authBtn = document.getElementById("authBtn");
+      authBtn.textContent = state.role === "guest" ? "🔐 Sign In" : `👤 ${state.user.name}`;
+    }
+
+    function renderSidebar() {
+      const filter = document.getElementById("navSearch").value.trim().toLowerCase();
+      const nav = document.getElementById("sidebarNav");
+      nav.innerHTML = "";
+      NAV_GROUPS.forEach(group => {
+        const visibleItems = group.items.filter(item => {
+          if (item.adminOnly && state.role !== "admin") return false;
+          if (!filter) return true;
+          return item.label.toLowerCase().includes(filter) || group.label.toLowerCase().includes(filter);
+        });
+        if (!visibleItems.length) return;
+        const lbl = document.createElement("div");
+        lbl.className = "nav-group-label";
+        lbl.textContent = group.label;
+        nav.appendChild(lbl);
+
+        visibleItems.forEach(item => {
+          const btn = document.createElement("button");
+          btn.className = "nav-item" + (currentPage === item.id ? " active" : "");
+          btn.innerHTML = `<span class="nav-icon">${item.icon}</span><span>${esc(item.label)}</span>` +
+            (item.badge ? `<span class="nav-badge ${item.badgeClass || ""}">${esc(item.badge)}</span>` : "");
+          btn.addEventListener("click", () => navigate(item.id));
+          nav.appendChild(btn);
+        });
+      });
+    }
+
+    /* =========================================================================
+       MODALS (Auth, Cart, Quick Book)
+    ========================================================================= */
+    function openModal(title, html, onBind) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("modalOverlay").classList.add("open");
+      if (onBind) onBind(document.getElementById("modalBody"));
+    }
+
+    function closeModal() {
+      document.getElementById("modalOverlay").classList.remove("open");
+    }
+
+    function openAuthModal() {
+      openModal(state.role === "guest" ? "Sign In / Join Community" : "Account Session", `
+        <p style="color:var(--text-2);font-size:13.5px;margin-bottom:14px;">
+          Test the app as a <strong>Guest</strong> (public shop, jobs, bookings, contact), <strong>Member</strong> (full feed, DMs, Vault, AI), or <strong>Admin</strong> (THE HOLY MAFIA dashboard).
+        </p>
+        <div class="field">
+          <label>Display Name</label>
+          <input class="input" id="authName" value="${esc(state.user.name)}" />
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input class="input" id="authEmail" value="${esc(state.user.email)}" />
+        </div>
+        <div class="field">
+          <label>Access Role (Local Test Mode)</label>
+          <select class="select" id="authRole">
+            <option value="member" ${state.role === "member" ? "selected" : ""}>Member (Full Community Access)</option>
+            <option value="admin" ${state.role === "admin" ? "selected" : ""}>Admin (THE HOLY MAFIA Dashboard)</option>
+            <option value="guest" ${state.role === "guest" ? "selected" : ""}>Guest (Public Visitor View)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;">
+          <button class="btn btn-ghost" id="authCancel">Cancel</button>
+          <button class="btn btn-primary" id="authSave">Continue</button>
+        </div>
+      `, box => {
+        box.querySelector("#authCancel").onclick = closeModal;
+        box.querySelector("#authSave").onclick = () => {
+          state.user.name = box.querySelector("#authName").value.trim() || "Member";
+          state.user.email = box.querySelector("#authEmail").value.trim() || state.config.contactEmail;
+          state.role = box.querySelector("#authRole").value;
+          saveState();
+          closeModal();
+          renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+          toast(`Switched to ${state.role.toUpperCase()} mode as ${state.user.name}`);
+        };
+      });
+    }
+
+    function openCartModal() {
+      const subtotal = state.cart.reduce((s, item) => s + item.price * item.qty, 0);
+      openModal("Shopping Cart", `
+        ${state.cart.length === 0 ? `<p style="color:var(--text-2);padding:16px 0;">Your cart is empty. Browse the Store or Ebook Store to add items.</p>` : `
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+            ${state.cart.map(item => `
+              <div class="card" style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+                <div>
+                  <div style="font-weight:700;">${esc(item.name)}</div>
+                  <div style="font-size:12px;color:var(--text-2);">$${item.price} × ${item.qty}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <button class="btn btn-sm btn-ghost cart-dec" data-id="${item.id}">−</button>
+                  <button class="btn btn-sm btn-ghost cart-inc" data-id="${item.id}">+</button>
+                  <button class="btn btn-sm btn-danger cart-rem" data-id="${item.id}">✕</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:17px;font-weight:800;margin-bottom:16px;">
+            <span>Subtotal</span>
+            <span style="color:var(--lime);">$${subtotal.toFixed(2)}</span>
+          </div>
+          <div class="field">
+            <label>Order Email (Demo Checkout — No real payment processed)</label>
+            <input class="input" id="checkoutEmail" value="${esc(state.user.email)}" />
+          </div>
+          <button class="btn btn-primary" style="width:100%;" id="checkoutBtn">Place Test Order ($${subtotal.toFixed(2)})</button>
+        `}
+      `, box => {
+        box.querySelectorAll(".cart-inc").forEach(b => b.onclick = () => {
+          const it = state.cart.find(c => c.id === b.dataset.id);
+          if (it) it.qty++;
+          saveState(); renderBrandAndTopbar(); openCartModal();
+        });
+        box.querySelectorAll(".cart-dec").forEach(b => b.onclick = () => {
+          const it = state.cart.find(c => c.id === b.dataset.id);
+          if (it) { it.qty--; if (it.qty <= 0) state.cart = state.cart.filter(c => c.id !== it.id); }
+          saveState(); renderBrandAndTopbar(); openCartModal();
+        });
+        box.querySelectorAll(".cart-rem").forEach(b => b.onclick = () => {
+          state.cart = state.cart.filter(c => c.id !== b.dataset.id);
+          saveState(); renderBrandAndTopbar(); openCartModal();
+        });
+        const checkoutBtn = box.querySelector("#checkoutBtn");
+        if (checkoutBtn) {
+          checkoutBtn.onclick = () => {
+            const order = {
+              id: "ORD-" + Math.floor(100000 + Math.random() * 900000),
+              items: [...state.cart],
+              total: subtotal,
+              email: box.querySelector("#checkoutEmail").value.trim() || state.user.email,
+              date: new Date().toLocaleDateString()
+            };
+            state.orders.unshift(order);
+            state.cart = [];
+            saveState();
+            closeModal();
+            renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+            toast(`Test order ${order.id} recorded! View it in Profile.`);
+          };
+        }
+      });
+    }
+
+    function addToCart(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = state.cart.find(c => c.id === productId);
+      if (existing) existing.qty++;
+      else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      saveState();
+      renderBrandAndTopbar();
+      toast(`Added "${prod.name}" to cart`);
+    }
+
+    /* =========================================================================
+       PAGE RENDERERS (All 24 jaqariz.com Modules!)
+    ========================================================================= */
+    function renderPage() {
+      const el = document.getElementById("appContent");
+      switch (currentPage) {
+        case "feed": return renderFeed(el);
+        case "explore": return renderExplore(el);
+        case "groups": return renderGroups(el);
+        case "messages": return renderMessages(el);
+        case "live": return renderLive(el);
+        case "music": return renderMusic(el);
+        case "music-engineering": return renderMusicEngineering(el);
+        case "creator-studio": return renderCreatorStudio(el);
+        case "events": return renderEvents(el);
+        case "coaching": return renderCoaching(el);
+        case "holy-ai": return renderHolyAI(el);
+        case "mr-mafia": return renderMrMafia(el);
+        case "marketplace": return renderMarketplace(el);
+        case "car-services": return renderCarServices(el);
+        case "jaqariz-jobs": return renderJobs(el);
+        case "law": return renderLaw(el);
+        case "vault": return renderVault(el);
+        case "wwp": return renderWWP(el);
+        case "profile": return renderProfile(el);
+        case "account-settings": return renderAccountSettings(el);
+        case "admin-dashboard": return renderAdminDashboard(el);
+        case "moderation": return renderModeration(el);
+        case "community-guidelines": return renderGuidelines(el);
+        case "contact-us": return renderContactUs(el);
+        case "install": return renderInstall(el);
+        default: return renderFeed(el);
+      }
+    }
+
+    function renderFeed(el) {
+      const cats = ["All", "Personal Growth", "Music", "Faith & Study", "Business"];
+      const filtered = state.posts.filter(p => !p.flagged && (feedFilter === "All" || p.category === feedFilter));
+
+      el.innerHTML = `
+        <div class="hero-banner">
+          <div class="tag" style="margin-bottom:10px;">⚡ ${esc(state.config.domain)}</div>
+          <h1><span class="neon-text">${esc(state.config.brandName)}</span></h1>
+          <p>${esc(state.config.tagline)}. Welcome to Our Community.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-go="marketplace">🛍️ Shop Store</button>
+            <button class="btn btn-lime" data-go="coaching">🎯 Book Coaching</button>
+            <button class="btn btn-gold" data-go="music">🎵 Play Music</button>
+            <button class="btn btn-ghost" data-go="jaqariz-jobs">💼 Browse Jobs</button>
+            <button class="btn btn-ghost" data-go="car-services">🚗 Car Services</button>
+          </div>
+        </div>
+
+        ${state.role === "guest" ? `
+          <div class="card" style="text-align:center;padding:38px 22px;border-color:var(--magenta);">
+            <div style="font-size:38px;margin-bottom:10px;">🔒</div>
+            <h2 style="font-family:'Space Grotesk',sans-serif;margin-bottom:8px;">Posts Are Visible to Members Only</h2>
+            <p style="color:var(--text-2);max-width:520px;margin:0 auto 20px;">
+              You can still shop in the Store, browse Jaqariz Jobs, book Coaching or Car Services appointments, listen to Music, and Contact Us without an account.
+            </p>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn btn-primary" id="guestSignInBtn">⚡ Sign In as Member to Unlock Feed</button>
+              <button class="btn btn-ghost" data-go="marketplace">Browse Store</button>
+              <button class="btn btn-ghost" data-go="contact-us">Contact Us</button>
+            </div>
+          </div>
+        ` : `
+          <div class="split-layout">
+            <div>
+              <div class="card" style="margin-bottom:18px;">
+                <h3 style="margin-bottom:10px;font-size:15px;">Create a Community Post</h3>
+                <textarea class="textarea" id="newPostText" placeholder="Share a win, music drop, business update, or prayer request..."></textarea>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">
+                  <select class="select" id="newPostCat" style="width:auto;min-width:170px;">
+                    <option>Personal Growth</option>
+                    <option>Music</option>
+                    <option>Faith & Study</option>
+                    <option>Business</option>
+                  </select>
+                  <button class="btn btn-primary" id="publishPostBtn">⚡ Publish Post</button>
+                </div>
+              </div>
+
+              <div class="chip-row">
+                ${cats.map(c => `<button class="chip ${feedFilter === c ? "active" : ""}" data-fcat="${esc(c)}">${esc(c)}</button>`).join("")}
+              </div>
+
+              <div id="feedList">
+                ${filtered.map(p => `
+                  <article class="card post-card">
+                    <div class="post-header">
+                      <div class="avatar">${esc(p.author.slice(0,2).toUpperCase())}</div>
+                      <div style="flex:1;">
+                        <div class="post-author">${esc(p.author)} <span class="tag" style="margin-left:6px;">${esc(p.badge || "Member")}</span></div>
+                        <div class="post-meta">${esc(p.handle)} • ${esc(p.time)} • ${esc(p.category)}</div>
+                      </div>
+                    </div>
+                    <div class="post-body">${esc(p.text)}</div>
+                    <div class="post-actions">
+                      <button class="action-btn like-btn ${p.liked ? "active" : ""}" data-id="${p.id}">⚡ ${p.likes} Likes</button>
+                      <button class="action-btn comment-toggle" data-id="${p.id}">💬 ${p.comments.length} Comments</button>
+                      <button class="action-btn flag-btn" data-id="${p.id}">🚩 Report</button>
+                    </div>
+                    <div class="comments-box">
+                      ${p.comments.map(c => `<div class="comment-item"><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join("")}
+                      <div class="comment-form">
+                        <input class="input comment-input" data-id="${p.id}" placeholder="Write a reply..." style="padding:7px 11px;font-size:13px;" />
+                        <button class="btn btn-sm btn-ghost comment-send" data-id="${p.id}">Reply</button>
+                      </div>
+                    </div>
+                  </article>
+                `).join("")}
+              </div>
+            </div>
+
+            <aside style="display:flex;flex-direction:column;gap:14px;">
+              <div class="card">
+                <h3 style="margin-bottom:10px;font-size:15px;">🔥 Quick Access</h3>
+                <div style="display:flex;flex-direction:column;gap:8px;">
+                  <button class="btn btn-ghost" style="justify-content:flex-start;" data-go="holy-ai">✨ Ask Holy A.I.</button>
+                  <button class="btn btn-ghost" style="justify-content:flex-start;" data-go="live">🔴 Watch Live & Relay</button>
+                  <button class="btn btn-ghost" style="justify-content:flex-start;" data-go="mr-mafia">👑 Mr. Mafia VIP Hub</button>
+                  <button class="btn btn-ghost" style="justify-content:flex-start;" data-go="vault">🔐 Unlock The Vault</button>
+                  <button class="btn btn-ghost" style="justify-content:flex-start;" data-go="creator-studio">🎬 Creator Studio</button>
+                </div>
+              </div>
+              <div class="card">
+                <h3 style="margin-bottom:8px;font-size:15px;">📅 Next Event</h3>
+                <div style="font-weight:700;color:var(--cyan);">${esc(state.events[0].title)}</div>
+                <div style="font-size:12.5px;color:var(--text-2);margin:4px 0 12px;">${esc(state.events[0].date)} • ${esc(state.events[0].time)}</div>
+                <button class="btn btn-sm btn-primary" data-go="events">View All Events</button>
+              </div>
+            </aside>
+          </div>
+        `}
+      `;
+
+      el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => navigate(b.dataset.go));
+      const guestBtn = el.querySelector("#guestSignInBtn");
+      if (guestBtn) guestBtn.onclick = () => { state.role = "member"; saveState(); renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    } toast("Signed in as Member!"); };
+
+      el.querySelectorAll("[data-fcat]").forEach(b => b.onclick = () => { feedFilter = b.dataset.fcat; renderFeed(el); });
+      const pubBtn = el.querySelector("#publishPostBtn");
+      if (pubBtn) {
+        pubBtn.onclick = () => {
+          const txt = el.querySelector("#newPostText").value.trim();
+          if (!txt) return toast("Write something first!");
+          state.posts.unshift({
+            id: "p" + Date.now(),
+            author: state.user.name,
+            handle: state.user.handle,
+            badge: state.role === "admin" ? "Founder" : "Member",
+            category: el.querySelector("#newPostCat").value,
+            time: "Just now",
+            text: txt,
+            likes: 1,
+            liked: true,
+            flagged: false,
+            comments: []
+          });
+          saveState();
+          renderFeed(el);
+          toast("Post published to the community feed!");
+        };
+      }
+
+      el.querySelectorAll(".like-btn").forEach(b => b.onclick = () => {
+        const p = state.posts.find(x => x.id === b.dataset.id);
+        if (!p) return;
+        p.liked = !p.liked;
+        p.likes += p.liked ? 1 : -1;
+        saveState();
+        renderFeed(el);
+      });
+
+      el.querySelectorAll(".flag-btn").forEach(b => b.onclick = () => {
+        const p = state.posts.find(x => x.id === b.dataset.id);
+        if (p) { p.flagged = true; saveState(); renderFeed(el); toast("Post sent to Moderation queue."); }
+      });
+
+      el.querySelectorAll(".comment-send").forEach(b => b.onclick = () => {
+        const inp = el.querySelector(`.comment-input[data-id="${b.dataset.id}"]`);
+        const txt = inp?.value.trim();
+        if (!txt) return;
+        const p = state.posts.find(x => x.id === b.dataset.id);
+        if (p) { p.comments.push({ author: state.user.name, text: txt }); saveState(); renderFeed(el); }
+      });
+    }
+
+    function renderExplore(el) {
+      const hubs = [
+        { title: "JAQARIZ Music & Engineering", tag: "Audio", desc: "Stream official tracks and book pro mixing & mastering.", go: "music" },
+        { title: "Coaching & Bible Study", tag: "Growth", desc: "1-on-1 personal coaching and live faith community sessions.", go: "coaching" },
+        { title: "Marketplace & Ebook Store", tag: "Shop", desc: "Official merch, digital presets, and personal growth ebooks.", go: "marketplace" },
+        { title: "Car Services Concierge", tag: "Auto", desc: "Book detailing, diagnostics, and mobile auto care.", go: "car-services" },
+        { title: "Jaqariz Jobs Board", tag: "Careers", desc: "Apply for creative, audio, and local service roles.", go: "jaqariz-jobs" },
+        { title: "Law & Creator Rights", tag: "Resources", desc: "Business formation checklists, music rights, and consult requests.", go: "law" },
+        { title: "Holy A.I. Companion", tag: "AI", desc: "24/7 scripture study and personal growth prompts.", go: "holy-ai" },
+        { title: "The Vault & Mr. Mafia", tag: "VIP", desc: "Exclusive drops, unreleased audio, and VIP dispatches.", go: "vault" },
+        { title: "WWP Initiative", tag: "Featured", desc: "Explore WWP community projects and updates.", go: "wwp" }
+      ];
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Explore & Jay Explore</span></h1>
+          <p>Discover every business, creator division, and community space inside ${esc(state.config.brandName)}.</p>
+        </div>
+        <div class="grid-3">
+          ${hubs.map(h => `
+            <div class="card interactive" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                <span class="tag magenta" style="margin-bottom:10px;">${esc(h.tag)}</span>
+                <h3 style="margin-bottom:6px;font-size:17px;">${esc(h.title)}</h3>
+                <p style="color:var(--text-2);font-size:13.5px;line-height:1.5;">${esc(h.desc)}</p>
+              </div>
+              <button class="btn btn-sm btn-primary" data-go="${h.go}">Open ${esc(h.tag)} →</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => navigate(b.dataset.go));
+    }
+
+    function renderGroups(el) {
+      if (activeGroupId) {
+        const g = state.groups.find(x => x.id === activeGroupId);
+        if (g) {
+          el.innerHTML = `
+            <button class="btn btn-sm btn-ghost" id="backGroupsBtn" style="margin-bottom:14px;">← All Groups</button>
+            <div class="hero-banner">
+              <span class="tag lime" style="margin-bottom:8px;">${esc(g.category)}</span>
+              <h1><span class="neon-text">${esc(g.name)}</span></h1>
+              <p>${esc(g.desc)} • <strong>${g.members} members</strong></p>
+            </div>
+            <div class="card" style="margin-bottom:16px;">
+              <div style="display:flex;gap:10px;">
+                <input class="input" id="groupPostInput" placeholder="Post to ${esc(g.name)}..." />
+                <button class="btn btn-primary" id="groupPostSend">Post</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              ${g.posts.map(pt => `<div class="card"><div style="font-size:14.5px;line-height:1.5;">${esc(pt)}</div></div>`).join("")}
+            </div>
+          `;
+          el.querySelector("#backGroupsBtn").onclick = () => { activeGroupId = null; renderGroups(el); };
+          el.querySelector("#groupPostSend").onclick = () => {
+            const v = el.querySelector("#groupPostInput").value.trim();
+            if (!v) return;
+            g.posts.unshift(`${state.user.name}: ${v}`);
+            saveState();
+            renderGroups(el);
+            toast("Posted to group!");
+          };
+          return;
+        }
+      }
+
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Community Groups</span></h1>
+          <p>Connect in focused rooms for personal growth, Bible study, music production, and entrepreneurship.</p>
+        </div>
+        <div class="grid-2">
+          ${state.groups.map(g => `
+            <div class="card interactive">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="tag">${esc(g.category)}</span>
+                <span style="font-size:12px;color:var(--text-2);">👥 ${g.members} members</span>
+              </div>
+              <h3 style="margin-bottom:6px;">${esc(g.name)}</h3>
+              <p style="color:var(--text-2);font-size:13.5px;margin-bottom:16px;line-height:1.5;">${esc(g.desc)}</p>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm ${g.joined ? "btn-ghost" : "btn-primary"} join-grp" data-id="${g.id}">${g.joined ? "✓ Joined" : "+ Join Group"}</button>
+                <button class="btn btn-sm btn-lime open-grp" data-id="${g.id}">Open Room</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      el.querySelectorAll(".join-grp").forEach(b => b.onclick = () => {
+        const g = state.groups.find(x => x.id === b.dataset.id);
+        if (g) { g.joined = !g.joined; g.members += g.joined ? 1 : -1; saveState(); renderGroups(el); }
+      });
+      el.querySelectorAll(".open-grp").forEach(b => b.onclick = () => { activeGroupId = b.dataset.id; renderGroups(el); });
+    }
+
+    function renderMessages(el) {
+      const thread = state.threads.find(t => t.id === activeThreadId) || state.threads[0];
+      el.innerHTML = `
+        <div class="chat-shell">
+          <div class="card">
+            <h3 style="margin-bottom:12px;font-size:15px;">Direct Messages & Jay Chat</h3>
+            <div class="chat-list">
+              ${state.threads.map(t => `
+                <button class="chat-thread-btn ${t.id === thread.id ? "active" : ""}" data-tid="${t.id}">
+                  <div style="font-weight:700;font-size:14px;">${esc(t.name)}</div>
+                  <div style="font-size:11.5px;color:var(--text-2);">${esc(t.handle)}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="card chat-panel">
+            <div style="padding-bottom:10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div style="font-weight:800;font-size:16px;">${esc(thread.name)}</div>
+                <div style="font-size:12px;color:var(--cyan);">${esc(thread.handle)} • Active now</div>
+              </div>
+            </div>
+            <div class="chat-messages" id="dmScroll">
+              ${thread.messages.map(m => `
+                <div class="bubble ${m.from === "me" ? "me" : "them"}">
+                  <div>${esc(m.text)}</div>
+                  <div class="bubble-meta">${esc(m.time)}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="chat-input-row">
+              <input class="input" id="dmInput" placeholder="Type a message..." />
+              <button class="btn btn-primary" id="dmSendBtn">Send</button>
+            </div>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-tid]").forEach(b => b.onclick = () => { activeThreadId = b.dataset.tid; renderMessages(el); });
+      const send = () => {
+        const inp = el.querySelector("#dmInput");
+        const text = inp.value.trim();
+        if (!text) return;
+        thread.messages.push({ from: "me", text, time: "Just now" });
+        saveState();
+        renderMessages(el);
+      };
+      el.querySelector("#dmSendBtn").onclick = send;
+      el.querySelector("#dmInput").addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+    }
+
+    function renderLive(el) {
+      el.innerHTML = `
+        <div class="split-layout">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+              <div>
+                <span class="tag magenta">🔴 LIVE RELAY READY</span>
+                <h2 style="margin-top:6px;">JAQ OF ALL TRADES💰 Live Stage</h2>
+              </div>
+              <button class="btn btn-sm btn-primary" id="toggleBroadcastBtn">📡 Test Go Live</button>
+            </div>
+            <div style="aspect-ratio:16/9;border-radius:14px;background:radial-gradient(circle at center, rgba(0,245,255,0.22), #070a14 70%);border:1px solid var(--cyan);display:grid;place-items:center;text-align:center;padding:20px;">
+              <div>
+                <div style="font-size:48px;margin-bottom:8px;">🎙️</div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:800;" id="liveStageStatus">Live Stream & Live Relay Ready</div>
+                <p style="color:var(--text-2);font-size:13.5px;margin-top:6px;max-width:440px;">
+                  Connect an HLS / YouTube Live / Mux embed URL here when you deploy to your domain.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card chat-panel" style="height:460px;">
+            <h3 style="margin-bottom:8px;font-size:15px;">💬 Live Chat</h3>
+            <div class="chat-messages">
+              ${state.liveChat.map(c => `<div class="comment-item"><strong style="color:var(--cyan);">${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join("")}
+            </div>
+            <div class="chat-input-row">
+              <input class="input" id="liveChatInput" placeholder="Say something live..." />
+              <button class="btn btn-sm btn-primary" id="liveChatSend">Send</button>
+            </div>
+          </div>
+        </div>
+      `;
+      el.querySelector("#toggleBroadcastBtn").onclick = () => {
+        el.querySelector("#liveStageStatus").textContent = "🔴 LIVE NOW — Broadcasting to Community (Test Mode)";
+        toast("Simulated Live Relay started!");
+      };
+      const sendLive = () => {
+        const v = el.querySelector("#liveChatInput").value.trim();
+        if (!v) return;
+        state.liveChat.push({ author: state.user.name, text: v });
+        saveState();
+        renderLive(el);
+      };
+      el.querySelector("#liveChatSend").onclick = sendLive;
+      el.querySelector("#liveChatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendLive(); });
+    }
+
+    function renderMusic(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <span class="tag gold" style="margin-bottom:8px;">🎵 JAQARIZ RECORDS</span>
+          <h1><span class="neon-text">Music Catalog</span></h1>
+          <p>Stream official releases and studio previews right in the browser. Click any track to launch the built-in neon audio player.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          ${state.tracks.map((t, idx) => `
+            <div class="card interactive" style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <button class="btn btn-primary btn-sm play-track-btn" data-idx="${idx}">▶ Play</button>
+                <div>
+                  <div style="font-weight:800;font-size:16px;">${esc(t.title)}</div>
+                  <div style="font-size:12.5px;color:var(--text-2);">${esc(t.artist)} • ${esc(t.album)} • ${t.bpm} BPM</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="tag">${esc(t.duration)}</span>
+                <button class="btn btn-sm btn-ghost" data-go="music-engineering">Book Mix/Master</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      el.querySelectorAll(".play-track-btn").forEach(b => b.onclick = () => {
+        audioEngine.play(Number(b.dataset.idx));
+        toast(`Now playing: ${state.tracks[Number(b.dataset.idx)].title}`);
+      });
+      el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => navigate(b.dataset.go));
+    }
+
+    function renderMusicEngineering(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Music Engineering</span></h1>
+          <p>Industry-ready mixing, mastering, vocal tuning, and custom beat production from JAQARIZ Records.</p>
+        </div>
+        <div class="grid-3" style="margin-bottom:18px;">
+          <div class="card"><span class="tag">Tier 1</span><h3 style="margin:8px 0;">2-Track Vocal Mix</h3><div class="stat-value">$85</div><p style="color:var(--text-2);font-size:13px;margin-top:6px;">EQ, compression, autotune/pitch correction, and radio-ready loudness.</p></div>
+          <div class="card" style="border-color:var(--magenta);"><span class="tag magenta">Popular</span><h3 style="margin:8px 0;">Full Stem Mix + Master</h3><div class="stat-value" style="color:var(--magenta);">$175</div><p style="color:var(--text-2);font-size:13px;margin-top:6px;">Complete multi-track mix, stereo imaging, and streaming-ready WAV + MP3 master.</p></div>
+          <div class="card"><span class="tag gold">VIP</span><h3 style="margin:8px 0;">EP / Project Package</h3><div class="stat-value" style="color:var(--gold);">$599</div><p style="color:var(--text-2);font-size:13px;margin-top:6px;">Up to 5 songs mixed & mastered with priority 48-hour turnaround.</p></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Request an Engineering Session</h3>
+          <div class="grid-2">
+            <div class="field"><label>Artist / Project Name</label><input class="input" id="engName" placeholder="e.g. Single - Midnight" /></div>
+            <div class="field"><label>Service Package</label><select class="select" id="engPkg"><option>2-Track Vocal Mix ($85)</option><option>Full Stem Mix + Master ($175)</option><option>EP / Project Package ($599)</option></select></div>
+          </div>
+          <div class="field"><label>Stem Link / Notes</label><textarea class="textarea" id="engNotes" placeholder="Paste Google Drive / Dropbox link or describe the vibe you want..."></textarea></div>
+          <button class="btn btn-primary" id="engSubmitBtn">🎚️ Submit Engineering Request</button>
+        </div>
+      `;
+      el.querySelector("#engSubmitBtn").onclick = () => {
+        const name = el.querySelector("#engName").value.trim();
+        if (!name) return toast("Enter your artist or project name.");
+        state.bookings.unshift({ id: "BK-" + Date.now(), type: "Music Engineering", detail: `${name} — ${el.querySelector("#engPkg").value}`, date: new Date().toLocaleDateString() });
+        saveState();
+        toast("Engineering request saved! View it in Profile.");
+        el.querySelector("#engName").value = ""; el.querySelector("#engNotes").value = "";
+      };
+    }
+
+    function renderCreatorStudio(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Creator Studio</span></h1>
+          <p>Track your community growth, publish new products or tracks, and manage your creator empire.</p>
+        </div>
+        <div class="grid-4" style="margin-bottom:18px;">
+          <div class="stat-card"><div class="stat-label">Community Posts</div><div class="stat-value">${state.posts.length}</div></div>
+          <div class="stat-card magenta"><div class="stat-label">Store Products</div><div class="stat-value">${state.products.length}</div></div>
+          <div class="stat-card lime"><div class="stat-label">Test Orders</div><div class="stat-value">${state.orders.length}</div></div>
+          <div class="stat-card gold"><div class="stat-label">Service Bookings</div><div class="stat-value">${state.bookings.length}</div></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:12px;">Quick Publish to Store</h3>
+          <div class="grid-3">
+            <div class="field"><label>Item Title</label><input class="input" id="csTitle" placeholder="e.g. VIP Beat Pack" /></div>
+            <div class="field"><label>Price ($)</label><input class="input" type="number" id="csPrice" value="29" /></div>
+            <div class="field"><label>Store Section</label><select class="select" id="csType"><option>Marketplace</option><option>Ebook Store</option></select></div>
+          </div>
+          <div class="field"><label>Description</label><input class="input" id="csDesc" placeholder="Short description for buyers..." /></div>
+          <button class="btn btn-primary" id="csPublishBtn">🚀 Publish to Live Store</button>
+        </div>
+      `;
+      el.querySelector("#csPublishBtn").onclick = () => {
+        const title = el.querySelector("#csTitle").value.trim();
+        if (!title) return toast("Enter an item title.");
+        state.products.unshift({
+          id: "pr" + Date.now(),
+          name: title,
+          price: Number(el.querySelector("#csPrice").value) || 19,
+          category: el.querySelector("#csType").value === "Ebook Store" ? "Ebook" : "Creator Drop",
+          type: el.querySelector("#csType").value,
+          badge: "New Drop",
+          desc: el.querySelector("#csDesc").value.trim() || "New creator release."
+        });
+        saveState();
+        toast(`Published "${title}" to the Store!`);
+        renderCreatorStudio(el);
+      };
+    }
+
+    function renderEvents(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Events & Live Sessions</span></h1>
+          <p>RSVP for upcoming coaching calls, Bible studies, and JAQARIZ Records listening parties.</p>
+        </div>
+        <div class="grid-3">
+          ${state.events.map(ev => `
+            <div class="card interactive" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                <span class="tag lime" style="margin-bottom:8px;">${esc(ev.type)}</span>
+                <h3 style="margin-bottom:6px;">${esc(ev.title)}</h3>
+                <div style="font-size:12.5px;color:var(--cyan);margin-bottom:8px;">📅 ${esc(ev.date)} • ${esc(ev.time)}</div>
+                <p style="color:var(--text-2);font-size:13.5px;line-height:1.5;">${esc(ev.desc)}</p>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-sm ${ev.rsvped ? "btn-lime" : "btn-primary"} rsvp-btn" data-id="${ev.id}">${ev.rsvped ? "✓ Going" : "RSVP Now"}</button>
+                <button class="btn btn-sm btn-ghost ics-btn" data-id="${ev.id}">+ .ics</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      el.querySelectorAll(".rsvp-btn").forEach(b => b.onclick = () => {
+        const ev = state.events.find(x => x.id === b.dataset.id);
+        if (ev) { ev.rsvped = !ev.rsvped; saveState(); renderEvents(el); toast(ev.rsvped ? `RSVP confirmed for ${ev.title}` : "RSVP removed"); }
+      });
+      el.querySelectorAll(".ics-btn").forEach(b => b.onclick = () => {
+        const ev = state.events.find(x => x.id === b.dataset.id);
+        if (!ev) return;
+        const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nSUMMARY:${ev.title}\nDESCRIPTION:${ev.desc}\nDTSTART:${ev.date.replace(/-/g,"")}T190000Z\nEND:VEVENT\nEND:VCALENDAR`;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+        a.download = `${ev.id}.ics`;
+        a.click();
+        toast("Calendar invite (.ics) downloaded!");
+      });
+    }
+
+    function renderCoaching(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Personal & Business Coaching</span></h1>
+          <p>Book a 1-on-1 live personal growth, mindset, or multi-business strategy session. Open to guests and members.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:12px;">Book Your Session</h3>
+            <div class="field"><label>Full Name</label><input class="input" id="cName" value="${esc(state.user.name)}" /></div>
+            <div class="field"><label>Focus Area</label><select class="select" id="cFocus"><option>Personal Growth & Discipline (45 min)</option><option>Multi-Business Launch Strategy (60 min)</option><option>Creator & Music Career Roadmap (60 min)</option></select></div>
+            <div class="field"><label>Preferred Date</label><input class="input" type="date" id="cDate" value="2026-12-29" /></div>
+            <div class="field"><label>What do you want to achieve?</label><textarea class="textarea" id="cGoal" placeholder="Share your top 1-2 goals..."></textarea></div>
+            <button class="btn btn-primary" id="cBookBtn">🎯 Confirm Coaching Request</button>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:10px;">What You Get</h3>
+            <ul style="color:var(--text-2);line-height:1.85;padding-left:18px;font-size:14px;">
+              <li>Direct 1-on-1 video or audio strategy call</li>
+              <li>Custom 30-day action checklist tailored to your goals</li>
+              <li>Accountability check-in inside the community</li>
+              <li>No account required to book your first session</li>
+            </ul>
+          </div>
+        </div>
+      `;
+      el.querySelector("#cBookBtn").onclick = () => {
+        state.bookings.unshift({ id: "BK-" + Date.now(), type: "Coaching", detail: `${el.querySelector("#cFocus").value} on ${el.querySelector("#cDate").value}`, date: new Date().toLocaleDateString() });
+        saveState();
+        toast("Coaching appointment booked! Check Profile to view.");
+      };
+    }
+
+    function renderHolyAI(el) {
+      const quickPrompts = ["Give me a scripture for strength", "Help me plan my week with discipline", "Prayer for my new business", "Explain Proverbs 3:5-6"];
+      el.innerHTML = `
+        <div class="hero-banner">
+          <span class="tag" style="margin-bottom:8px;">✨ HOLY A.I.</span>
+          <h1><span class="neon-text">Holy A.I. Companion</span></h1>
+          <p>Scripture study, faith encouragement, and personal growth coaching—available 24/7.</p>
+        </div>
+        <div class="chip-row">
+          ${quickPrompts.map(q => `<button class="chip holy-prompt">${esc(q)}</button>`).join("")}
+        </div>
+        <div class="card chat-panel">
+          <div class="chat-messages">
+            ${state.holyAiHistory.map(m => `
+              <div class="bubble ${m.from === "me" ? "me" : "them"}">
+                <div>${esc(m.text)}</div>
+                <div class="bubble-meta">${esc(m.time)}</div>
+              </div>
+            `).join("")}
+          </div>
+          <div class="chat-input-row">
+            <input class="input" id="holyInput" placeholder="Ask Holy A.I. anything about faith, scripture, or personal growth..." />
+            <button class="btn btn-primary" id="holySend">✨ Ask</button>
+          </div>
+        </div>
+      `;
+      const ask = (text) => {
+        if (!text) return;
+        state.holyAiHistory.push({ from: "me", text, time: "Just now" });
+        const lower = text.toLowerCase();
+        let reply = "Stay rooted in consistency and faith. Proverbs 16:3 reminds us: 'Commit to the Lord whatever you do, and he will establish your plans.' Break today's biggest goal into one clear 25-minute action step right now.";
+        if (lower.includes("strength") || lower.includes("scripture")) reply = "Isaiah 41:10 — 'So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you.' Keep moving forward with courage today.";
+        else if (lower.includes("prayer") || lower.includes("business")) reply = "Prayer for your business: Lord, grant wisdom, integrity, and favor over every project, client, and creative gift. Guard our focus and let our work serve others with excellence. Amen.";
+        else if (lower.includes("proverbs")) reply = "Proverbs 3:5-6 teaches us to trust God wholeheartedly rather than leaning only on our own limited view. When you submit your decisions first, your path becomes clearer one step at a time.";
+        state.holyAiHistory.push({ from: "them", text: reply, time: "Just now" });
+        saveState();
+        renderHolyAI(el);
+      };
+      el.querySelectorAll(".holy-prompt").forEach(b => b.onclick = () => ask(b.textContent));
+      el.querySelector("#holySend").onclick = () => ask(el.querySelector("#holyInput").value.trim());
+      el.querySelector("#holyInput").addEventListener("keydown", e => { if (e.key === "Enter") ask(e.target.value.trim()); });
+    }
+
+    function renderMrMafia(el) {
+      el.innerHTML = `
+        <div class="hero-banner" style="border-color:var(--gold);">
+          <span class="tag gold" style="margin-bottom:8px;">👑 VIP DISPATCH</span>
+          <h1><span class="neon-text">Mr. Mafia Hub</span></h1>
+          <p>Uncensored leadership notes, exclusive community drops, and direct priority access.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:10px;color:var(--gold);">Latest Dispatch</h3>
+            <p style="color:var(--text-2);line-height:1.65;font-size:14.5px;">
+              "Never put all your vision in one lane. Build your music, sharpen your mind, serve your community, and own your own domain. Everything inside JAQ OF ALL TRADES💰 is built for creators who refuse to stay small."
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:10px;">Send a Direct Note to Mr. Mafia</h3>
+            <textarea class="textarea" id="mafiaMsg" placeholder="Write your message or collab pitch..."></textarea>
+            <button class="btn btn-gold" style="margin-top:10px;" id="mafiaSend">👑 Send to VIP Desk</button>
+          </div>
+        </div>
+      `;
+      el.querySelector("#mafiaSend").onclick = () => {
+        const v = el.querySelector("#mafiaMsg").value.trim();
+        if (!v) return toast("Write a message first.");
+        state.threads[0].messages.push({ from: "me", text: v, time: "Just now" });
+        saveState();
+        toast("Delivered to Mr. Mafia VIP Desk in Messages!");
+        el.querySelector("#mafiaMsg").value = "";
+      };
+    }
+
+    function renderMarketplace(el) {
+      const filters = ["All", "Marketplace", "Ebook Store"];
+      const items = state.products.filter(p => storeFilter === "All" || p.type === storeFilter);
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Store & Ebook Store</span></h1>
+          <p>Shop official merch, digital audio packs, and personal growth ebooks. No account required to browse or test checkout.</p>
+        </div>
+        <div class="chip-row">
+          ${filters.map(f => `<button class="chip ${storeFilter === f ? "active" : ""}" data-sf="${esc(f)}">${esc(f)}</button>`).join("")}
+        </div>
+        <div class="grid-3">
+          ${items.map(p => `
+            <div class="card interactive" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                  <span class="tag ${p.type === "Ebook Store" ? "gold" : "magenta"}">${esc(p.type)}</span>
+                  <span class="tag lime">${esc(p.badge)}</span>
+                </div>
+                <h3 style="margin-bottom:6px;font-size:17px;">${esc(p.name)}</h3>
+                <p style="color:var(--text-2);font-size:13.5px;line-height:1.5;">${esc(p.desc)}</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:800;color:var(--cyan);">$${p.price}</span>
+                <button class="btn btn-sm btn-primary add-cart-btn" data-id="${p.id}">+ Add to Cart</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      el.querySelectorAll("[data-sf]").forEach(b => b.onclick = () => { storeFilter = b.dataset.sf; renderMarketplace(el); });
+      el.querySelectorAll(".add-cart-btn").forEach(b => b.onclick = () => addToCart(b.dataset.id));
+    }
+
+    function renderCarServices(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Car Services</span></h1>
+          <p>Book mobile detailing, full interior/exterior washes, diagnostics, and auto care without needing an account.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:12px;">Schedule Auto Service</h3>
+            <div class="field"><label>Vehicle (Year / Make / Model)</label><input class="input" id="carModel" placeholder="e.g. 2024 Dodge Charger" /></div>
+            <div class="field"><label>Service Needed</label><select class="select" id="carSvc"><option>Full Neon Detail Package ($149)</option><option>Mobile Interior Deep Clean ($95)</option><option>OBD-II Diagnostics & Inspection ($65)</option><option>Ceramic Coating / Paint Protection (Quote)</option></select></div>
+            <div class="field"><label>Preferred Date</label><input class="input" type="date" id="carDate" value="2026-12-30" /></div>
+            <button class="btn btn-primary" id="carBookBtn">🚗 Book Car Service</button>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:10px;">Service Highlights</h3>
+            <div style="display:flex;flex-direction:column;gap:10px;color:var(--text-2);font-size:14px;">
+              <div>⚡ Mobile service — we come to your driveway or studio</div>
+              <div>⚡ Transparent upfront pricing & quick scheduling</div>
+              <div>⚡ Member discounts available in Account Settings</div>
+            </div>
+          </div>
+        </div>
+      `;
+      el.querySelector("#carBookBtn").onclick = () => {
+        const model = el.querySelector("#carModel").value.trim() || "Vehicle";
+        state.bookings.unshift({ id: "BK-" + Date.now(), type: "Car Services", detail: `${model} — ${el.querySelector("#carSvc").value} (${el.querySelector("#carDate").value})`, date: new Date().toLocaleDateString() });
+        saveState();
+        toast("Car service appointment booked!");
+      };
+    }
+
+    function renderJobs(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Jaqariz Jobs</span></h1>
+          <p>Explore open roles across music, media, tech, and local services—or post a job for the community.</p>
+        </div>
+        <div class="grid-3" style="margin-bottom:18px;">
+          ${state.jobs.map(j => `
+            <div class="card interactive" style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <div>
+                <span class="tag lime">${esc(j.type)}</span>
+                <h3 style="margin:8px 0 4px;">${esc(j.title)}</h3>
+                <div style="font-size:12.5px;color:var(--cyan);margin-bottom:8px;">${esc(j.company)} • ${esc(j.pay)}</div>
+                <p style="color:var(--text-2);font-size:13.5px;line-height:1.5;">${esc(j.desc)}</p>
+              </div>
+              <button class="btn btn-sm btn-primary apply-job-btn" data-id="${j.id}">💼 Apply Now</button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      el.querySelectorAll(".apply-job-btn").forEach(b => b.onclick = () => {
+        const job = state.jobs.find(x => x.id === b.dataset.id);
+        openModal(`Apply: ${job.title}`, `
+          <div class="field"><label>Your Name</label><input class="input" id="appName" value="${esc(state.user.name)}" /></div>
+          <div class="field"><label>Email</label><input class="input" id="appEmail" value="${esc(state.user.email)}" /></div>
+          <div class="field"><label>Portfolio / Experience</label><textarea class="textarea" id="appNote" placeholder="Share links or a short summary..."></textarea></div>
+          <button class="btn btn-primary" style="width:100%;" id="submitAppBtn">Submit Application</button>
+        `, box => {
+          box.querySelector("#submitAppBtn").onclick = () => {
+            state.applications.unshift({ job: job.title, company: job.company, date: new Date().toLocaleDateString() });
+            saveState();
+            closeModal();
+            toast(`Applied to ${job.title}!`);
+          };
+        });
+      });
+    }
+
+    function renderLaw(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Law & Creator Resources</span></h1>
+          <p>Educational guides on LLC setup, music copyright, trademarks, and creator contracts. <em>(Informational resources only — not formal legal advice.)</em></p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><span class="tag">Music Rights</span><h3 style="margin:8px 0;">Split Sheets & PROs</h3><p style="color:var(--text-2);font-size:13.5px;">Checklist for registering masters, publishing splits, and copyright before release day.</p></div>
+          <div class="card"><span class="tag magenta">Business</span><h3 style="margin:8px 0;">LLC & Trademark Basics</h3><p style="color:var(--text-2);font-size:13.5px;">Steps to protect your brand name, EIN, operating agreement, and domain ownership.</p></div>
+          <div class="card"><span class="tag gold">Consultation</span><h3 style="margin:8px 0;">Request Resource Call</h3><p style="color:var(--text-2);font-size:13.5px;margin-bottom:12px;">Need direction on where to start? Submit a general inquiry.</p><button class="btn btn-sm btn-primary" data-go="contact-us">Contact Desk</button></div>
+        </div>
+      `;
+      el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => navigate(b.dataset.go));
+    }
+
+    function renderVault(el) {
+      const items = [
+        { id: "v1", title: "INTIMACY THE 3RD — Bonus Stems", type: "Audio Pack", desc: "Exclusive studio stems and instrumental bounce." },
+        { id: "v2", title: "Brand Launch & Domain Checklist", type: "PDF Guide", desc: "Private operational blueprint for launching your own domain." },
+        { id: "v3", title: "VIP Coaching Replay Archive", type: "Video Vault", desc: "Full recordings of past live personal growth sessions." }
+      ];
+      el.innerHTML = `
+        <div class="hero-banner" style="border-color:var(--gold);">
+          <span class="tag gold" style="margin-bottom:8px;">🔐 MEMBERS VAULT</span>
+          <h1><span class="neon-text">The Vault</span></h1>
+          <p>Exclusive unreleased drops, templates, and private archives for ${esc(state.config.brandName)} members.</p>
+        </div>
+        <div class="grid-3">
+          ${items.map(v => `
+            <div class="card">
+              <span class="tag gold">${esc(v.type)}</span>
+              <h3 style="margin:8px 0 6px;">${esc(v.title)}</h3>
+              <p style="color:var(--text-2);font-size:13.5px;margin-bottom:14px;">${esc(v.desc)}</p>
+              <button class="btn btn-sm ${state.role === "guest" ? "btn-ghost" : "btn-gold"} vault-dl" data-title="${esc(v.title)}">
+                ${state.role === "guest" ? "🔒 Sign In to Unlock" : "⬇ Access Drop"}
+              </button>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      el.querySelectorAll(".vault-dl").forEach(b => b.onclick = () => {
+        if (state.role === "guest") return openAuthModal();
+        toast(`Unlocked Vault item: ${b.dataset.title}`);
+      });
+    }
+
+    function renderWWP(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <span class="tag lime" style="margin-bottom:8px;">🌐 WWP</span>
+          <h1><span class="neon-text">WWP Initiative</span></h1>
+          <p>Dedicated hub for WWP projects, community spotlights, and collaborative launches inside ${esc(state.config.brandName)}.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:8px;">Mission & Vision</h3>
+            <p style="color:var(--text-2);font-size:14px;line-height:1.6;">
+              Empowering creators, entrepreneurs, and community members with shared tools, mentorship, and real-world opportunities. Customize this section anytime for your live WWP announcements.
+            </p>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:8px;">Get Involved</h3>
+            <p style="color:var(--text-2);font-size:14px;margin-bottom:14px;">Want to collaborate or feature your project under WWP?</p>
+            <button class="btn btn-primary" data-go="contact-us">Submit WWP Inquiry</button>
+          </div>
+        </div>
+      `;
+      el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => navigate(b.dataset.go));
+    }
+
+    function renderProfile(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <div class="avatar" style="width:64px;height:64px;font-size:24px;">${esc(state.user.name.slice(0,2).toUpperCase())}</div>
+            <div>
+              <h1 style="margin-bottom:4px;"><span class="neon-text">${esc(state.user.name)}</span></h1>
+              <div style="color:var(--cyan);font-size:13.5px;">${esc(state.user.handle)} • ${esc(state.user.email)} • Role: ${state.role.toUpperCase()}</div>
+            </div>
+          </div>
+          <p style="margin-top:12px;">${esc(state.user.bio)}</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="margin-bottom:10px;">🛍️ Orders (${state.orders.length})</h3>
+            ${state.orders.length ? state.orders.map(o => `<div class="comment-item"><strong>${esc(o.id)}</strong> — $${o.total.toFixed(2)} (${esc(o.date)})</div>`).join("") : `<p style="color:var(--text-2);font-size:13px;">No orders yet.</p>`}
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:10px;">📅 Bookings (${state.bookings.length})</h3>
+            ${state.bookings.length ? state.bookings.map(b => `<div class="comment-item"><strong>${esc(b.type)}:</strong> ${esc(b.detail)}</div>`).join("") : `<p style="color:var(--text-2);font-size:13px;">No bookings yet.</p>`}
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:10px;">💼 Applications (${state.applications.length})</h3>
+            ${state.applications.length ? state.applications.map(a => `<div class="comment-item"><strong>${esc(a.job)}</strong> at ${esc(a.company)}</div>`).join("") : `<p style="color:var(--text-2);font-size:13px;">No job applications yet.</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAccountSettings(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Account, Domain & API Settings</span></h1>
+          <p>Customize your brand name, target domain, and optional backend API endpoint right here—changes save immediately to your browser.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:12px;">🌐 Domain & Brand Setup</h3>
+            <div class="field"><label>App / Brand Name</label><input class="input" id="cfgBrand" value="${esc(state.config.brandName)}" /></div>
+            <div class="field"><label>Custom Domain</label><input class="input" id="cfgDomain" value="${esc(state.config.domain)}" /></div>
+            <div class="field"><label>Primary Contact Email</label><input class="input" id="cfgEmail" value="${esc(state.config.contactEmail)}" /></div>
+            <div class="field"><label>Top Announcement Banner</label><input class="input" id="cfgAnn" value="${esc(state.config.announcement)}" /></div>
+            <div class="field"><label>Optional Backend API Base URL (e.g. Base44 or future custom API)</label><input class="input" id="cfgApi" value="${esc(state.config.apiBaseUrl)}" placeholder="https://api.yourdomain.com" /></div>
+            <button class="btn btn-primary" id="saveCfgBtn">💾 Save Domain & Brand Settings</button>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:12px;">👤 Profile & Data Tools</h3>
+            <div class="field"><label>Display Name</label><input class="input" id="profName" value="${esc(state.user.name)}" /></div>
+            <div class="field"><label>Bio</label><textarea class="textarea" id="profBio">${esc(state.user.bio)}</textarea></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
+              <button class="btn btn-lime" id="saveProfBtn">Save Profile</button>
+              <button class="btn btn-ghost" id="exportJsonBtn">⬇ Export Data JSON</button>
+              <button class="btn btn-danger" id="resetDemoBtn">↺ Reset Demo Data</button>
+            </div>
+          </div>
+        </div>
+      `;
+      el.querySelector("#saveCfgBtn").onclick = () => {
+        state.config.brandName = el.querySelector("#cfgBrand").value.trim() || DEFAULT_CONFIG.brandName;
+        state.config.domain = el.querySelector("#cfgDomain").value.trim() || DEFAULT_CONFIG.domain;
+        state.config.contactEmail = el.querySelector("#cfgEmail").value.trim() || DEFAULT_CONFIG.contactEmail;
+        state.config.announcement = el.querySelector("#cfgAnn").value.trim() || DEFAULT_CONFIG.announcement;
+        state.config.apiBaseUrl = el.querySelector("#cfgApi").value.trim();
+        saveState();
+        renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+        toast("Domain & Brand settings saved!");
+      };
+      el.querySelector("#saveProfBtn").onclick = () => {
+        state.user.name = el.querySelector("#profName").value.trim() || state.user.name;
+        state.user.bio = el.querySelector("#profBio").value.trim();
+        saveState();
+        renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+        toast("Profile updated!");
+      };
+      el.querySelector("#exportJsonBtn").onclick = () => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+        a.download = "jaq-of-all-trades-backup.json";
+        a.click();
+        toast("Exported app state JSON!");
+      };
+      el.querySelector("#resetDemoBtn").onclick = () => {
+        localStorage.removeItem(STORAGE_KEY);
+        state = defaultState();
+        renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+        toast("Demo data reset to defaults.");
+      };
+    }
+
+    function renderAdminDashboard(el) {
+      el.innerHTML = `
+        <div class="hero-banner" style="border-color:var(--magenta);">
+          <span class="tag magenta" style="margin-bottom:8px;">🛡️ ADMIN COMMAND</span>
+          <h1><span class="neon-text">THE HOLY MAFIA — Admin Dashboard</span></h1>
+          <p>Live overview of community posts, test orders, bookings, job applications, and contact messages.</p>
+        </div>
+        <div class="grid-4" style="margin-bottom:18px;">
+          <div class="stat-card"><div class="stat-label">Total Posts</div><div class="stat-value">${state.posts.length}</div></div>
+          <div class="stat-card magenta"><div class="stat-label">Flagged Items</div><div class="stat-value">${state.posts.filter(p => p.flagged).length}</div></div>
+          <div class="stat-card lime"><div class="stat-label">Orders</div><div class="stat-value">${state.orders.length}</div></div>
+          <div class="stat-card gold"><div class="stat-label">Inbox Messages</div><div class="stat-value">${state.contactMessages.length}</div></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Recent Contact Submissions</h3>
+          ${state.contactMessages.length ? state.contactMessages.map(m => `<div class="comment-item"><strong>${esc(m.name)} (${esc(m.email)}):</strong> ${esc(m.message)}</div>`).join("") : `<p style="color:var(--text-2);font-size:13.5px;">No contact submissions yet.</p>`}
+        </div>
+      `;
+    }
+
+    function renderModeration(el) {
+      const flagged = state.posts.filter(p => p.flagged);
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Moderation Queue</span></h1>
+          <p>Review reported posts. Approve to restore to the Feed or remove permanently.</p>
+        </div>
+        ${flagged.length === 0 ? `<div class="card"><p style="color:var(--lime);">✓ All clear — no flagged posts in the queue.</p></div>` : flagged.map(p => `
+          <div class="card" style="margin-bottom:12px;">
+            <div style="font-weight:700;margin-bottom:6px;">${esc(p.author)} (${esc(p.handle)})</div>
+            <p style="color:var(--text-2);margin-bottom:12px;">${esc(p.text)}</p>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-sm btn-lime mod-approve" data-id="${p.id}">✓ Restore Post</button>
+              <button class="btn btn-sm btn-danger mod-delete" data-id="${p.id}">🗑 Delete Permanently</button>
+            </div>
+          </div>
+        `).join("")}
+      `;
+      el.querySelectorAll(".mod-approve").forEach(b => b.onclick = () => {
+        const p = state.posts.find(x => x.id === b.dataset.id);
+        if (p) { p.flagged = false; saveState(); renderModeration(el); toast("Post restored to Feed."); }
+      });
+      el.querySelectorAll(".mod-delete").forEach(b => b.onclick = () => {
+        state.posts = state.posts.filter(x => x.id !== b.dataset.id);
+        saveState(); renderModeration(el); toast("Post deleted.");
+      });
+    }
+
+    function renderGuidelines(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Community Guidelines</span></h1>
+          <p>Standards that keep ${esc(state.config.brandName)} vibrant, authentic, and growth-focused.</p>
+        </div>
+        <div class="card" style="line-height:1.8;color:var(--text-2);font-size:14.5px;">
+          <p style="margin-bottom:10px;"><strong style="color:var(--cyan);">1. Respect & Real Growth:</strong> Challenge ideas, support fellow creators, and bring constructive energy.</p>
+          <p style="margin-bottom:10px;"><strong style="color:var(--cyan);">2. Authentic Business Promotion:</strong> Share your services, music, and offers transparently in the right spaces.</p>
+          <p style="margin-bottom:10px;"><strong style="color:var(--cyan);">3. Safety First:</strong> No spam, scams, harassment, or illegal activity. Use the Report button to alert Moderation.</p>
+          <p><strong style="color:var(--cyan);">4. Creator Ownership:</strong> Only upload music, ebooks, and products you own or have rights to distribute.</p>
+        </div>
+      `;
+    }
+
+    function renderContactUs(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Contact Us</span></h1>
+          <p>Questions about coaching, music engineering, store orders, or partnerships? Reach us directly—no account required.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:12px;">Send a Message</h3>
+            <div class="field"><label>Your Name</label><input class="input" id="ctName" value="${esc(state.user.name)}" /></div>
+            <div class="field"><label>Email</label><input class="input" id="ctEmail" value="${esc(state.user.email)}" /></div>
+            <div class="field"><label>Message</label><textarea class="textarea" id="ctMsg" placeholder="How can we help?"></textarea></div>
+            <button class="btn btn-primary" id="ctSendBtn">✉️ Send Message</button>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:10px;">Direct Contacts</h3>
+            <p style="color:var(--text-2);line-height:1.8;font-size:14px;">
+              <strong>Primary:</strong> ${esc(state.config.contactEmail)}<br/>
+              <strong>Community / VIP:</strong> ${esc(state.config.secondaryEmail)}<br/>
+              <strong>Domain:</strong> https://${esc(state.config.domain)}
+            </p>
+          </div>
+        </div>
+      `;
+      el.querySelector("#ctSendBtn").onclick = () => {
+        const msg = el.querySelector("#ctMsg").value.trim();
+        if (!msg) return toast("Please enter a message.");
+        state.contactMessages.unshift({ name: el.querySelector("#ctName").value.trim(), email: el.querySelector("#ctEmail").value.trim(), message: msg });
+        saveState();
+        el.querySelector("#ctMsg").value = "";
+        toast("Message sent! Admins can view it in the Admin Dashboard.");
+      };
+    }
+
+    function renderInstall(el) {
+      el.innerHTML = `
+        <div class="hero-banner">
+          <h1><span class="neon-text">Install App (PWA)</span></h1>
+          <p>Once hosted on your custom domain (HTTPS), visitors can install ${esc(state.config.brandName)} directly to their phone home screen like a native app.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card"><span class="tag">iPhone / iPad</span><h3 style="margin:8px 0;">Safari</h3><p style="color:var(--text-2);font-size:13.5px;">Open your domain in Safari → tap the <strong>Share</strong> icon → tap <strong>Add to Home Screen</strong>.</p></div>
+          <div class="card"><span class="tag lime">Android</span><h3 style="margin:8px 0;">Chrome</h3><p style="color:var(--text-2);font-size:13.5px;">Open your domain in Chrome → tap the <strong>⋮ menu</strong> → tap <strong>Install App</strong>.</p></div>
+          <div class="card"><span class="tag magenta">Desktop</span><h3 style="margin:8px 0;">Chrome / Edge</h3><p style="color:var(--text-2);font-size:13.5px;">Click the <strong>Install icon</strong> in the right side of the browser address bar.</p></div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderBrandAndTopbar();
+      renderSidebar();
+      renderPage();
+    }
+
+    /* =========================================================================
+       EVENT LISTENERS & INIT
+    ========================================================================= */
+    document.getElementById("menuBtn").onclick = () => {
+      document.getElementById("sidebar").classList.toggle("open");
+      document.getElementById("sidebarBackdrop").classList.toggle("open");
+    };
+    document.getElementById("sidebarBackdrop").onclick = () => {
+      document.getElementById("sidebar").classList.remove("open");
+      document.getElementById("sidebarBackdrop").classList.remove("open");
+    };
+    document.getElementById("brandHomeBtn").onclick = () => navigate("feed");
+    document.getElementById("navSearch").addEventListener("input", renderSidebar);
+    document.getElementById("openCartBtn").onclick = openCartModal;
+    document.getElementById("authBtn").onclick = openAuthModal;
+    document.getElementById("quickInstallBtn").onclick = () => navigate("install");
+    document.getElementById("modalCloseBtn").onclick = closeModal;
+    document.getElementById("modalOverlay").onclick = e => { if (e.target.id === "modalOverlay") closeModal(); };
+
+    document.querySelectorAll(".role-pill").forEach(btn => {
+      btn.onclick = () => {
+        state.role = btn.dataset.role;
+        if (state.role !== "admin" && (currentPage === "admin-dashboard" || currentPage === "moderation")) {
+          currentPage = "feed";
+        }
+        saveState();
+        renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+        toast(`Demo role: ${state.role.toUpperCase()}`);
+      };
+    });
+
+    document.getElementById("playerPlayBtn").onclick = () => audioEngine.toggle();
+    document.getElementById("playerPrevBtn").onclick = () => audioEngine.play((audioEngine.trackIndex - 1 + state.tracks.length) % state.tracks.length);
+    document.getElementById("playerNextBtn").onclick = () => audioEngine.play((audioEngine.trackIndex + 1) % state.tracks.length);
+    document.getElementById("playerCloseBtn").onclick = () => { audioEngine.pause(); document.getElementById("musicBar").classList.remove("visible"); };
+
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash.replace("#", "");
+      if (h && h !== currentPage) { currentPage = h; renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    } }
+    });
+
+    if (window.location.hash) {
+      const initial = window.location.hash.replace("#", "");
+      if (NAV_GROUPS.flatMap(g => g.items).some(i => i.id === initial)) currentPage = initial;
+    }
+
+    renderAll();
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
 </html>
