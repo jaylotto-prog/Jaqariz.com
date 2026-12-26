@@ -297,6 +297,7 @@
       transition: all 0.15s;
     }
     .icon-btn:hover { border-color: var(--cyan); box-shadow: var(--glow-cyan); }
+    .icon-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .cart-count {
       background: var(--magenta);
@@ -772,6 +773,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+          <button class="icon-btn" id="backBtn" type="button" aria-label="Go to previous page" disabled>← Back</button>
           <div class="page-title-bar" id="topbarTitle">Feed</div>
         </div>
         <div class="topbar-right">
@@ -1031,6 +1033,7 @@
 
     let state = loadState();
     let currentPage = "feed";
+    const pageHistory = [];
     let activeThreadId = state.threads[0]?.id || "t1";
     let activeGroupId = null;
     let storeFilter = "All";
@@ -1123,10 +1126,22 @@
        NAVIGATION & SHELL
     ========================================================================= */
     function navigate(pageId) {
+      if (pageId !== currentPage) pageHistory.push(currentPage);
       currentPage = pageId;
+      renderNavigation();
+    }
+
+    function navigateBack() {
+      const previousPage = pageHistory.pop();
+      if (!previousPage) return;
+      currentPage = previousPage;
+      renderNavigation();
+    }
+
+    function renderNavigation() {
       activeGroupId = null;
-      if (window.location.hash !== "#" + pageId) {
-        history.replaceState(null, "", "#" + pageId);
+      if (window.location.hash !== "#" + currentPage) {
+        history.replaceState(null, "", "#" + currentPage);
       }
       document.getElementById("sidebar").classList.remove("open");
       document.getElementById("sidebarBackdrop").classList.remove("open");
@@ -1153,6 +1168,7 @@
 
       const cartQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
       document.getElementById("cartCount").textContent = cartQty;
+      document.getElementById("backBtn").disabled = pageHistory.length === 0;
 
       const authBtn = document.getElementById("authBtn");
       authBtn.textContent = state.role === "guest" ? "🔐 Sign In" : `👤 ${state.user.name}`;
@@ -1233,6 +1249,7 @@
               </select>
             </div>
             <div style="display:flex;gap:10px;justify-content:flex-end;">
+              ${state.role !== "guest" ? `<button class="btn btn-danger" id="authLogout">Log Out</button>` : ""}
               <button class="btn btn-ghost" id="authCancel">Cancel</button>
               <button class="btn btn-primary" id="authSave">Continue</button>
             </div>
@@ -1240,6 +1257,17 @@
         </div>
       `, box => {
         box.querySelector("#authCancel").onclick = closeModal;
+        box.querySelector("#authLogout")?.addEventListener("click", () => {
+          state.role = "guest";
+          if (currentPage === "admin-dashboard" || currentPage === "moderation") {
+            currentPage = "feed";
+            pageHistory.length = 0;
+          }
+          saveState();
+          renderAll();
+          openAuthModal();
+          toast("You have been logged out.");
+        });
         box.querySelector("#authSave").onclick = () => {
           state.user.name = box.querySelector("#authName").value.trim() || "Member";
           state.user.email = box.querySelector("#authEmail").value.trim() || state.config.contactEmail;
@@ -2367,6 +2395,7 @@
       document.getElementById("sidebar").classList.toggle("open");
       document.getElementById("sidebarBackdrop").classList.toggle("open");
     };
+    document.getElementById("backBtn").onclick = navigateBack;
     document.getElementById("sidebarBackdrop").onclick = () => {
       document.getElementById("sidebar").classList.remove("open");
       document.getElementById("sidebarBackdrop").classList.remove("open");
