@@ -684,6 +684,25 @@
       color: var(--text-2);
       line-height: 1.55;
     }
+    .auth-message {
+      min-height: 20px;
+      margin: 12px 0;
+      color: var(--text-2);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .auth-message.error { color: #ff8c9b; }
+    .auth-passkey-list { display: grid; gap: 8px; margin: 12px 0 18px; }
+    .auth-passkey-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+    }
     @media (max-width: 680px) {
       .modal.auth-modal { max-height: 92vh; overflow-y: auto; }
       .auth-layout { grid-template-columns: 1fr; }
@@ -820,7 +839,9 @@
   <!-- Toasts -->
   <div class="toast-wrap" id="toastWrap"></div>
 
-  <script>
+  <script type="module">
+    import { supabase } from "./src/supabaseClient.js";
+
     /* =========================================================================
        DOMAIN & BRAND CONFIGURATION
        Edit these defaults anytime before deploying to your custom domain,
@@ -1030,6 +1051,7 @@
     }
 
     let state = loadState();
+    let authSession = null;
     let currentPage = "feed";
     let activeThreadId = state.threads[0]?.id || "t1";
     let activeGroupId = null;
@@ -1149,6 +1171,7 @@
 
       document.querySelectorAll(".role-pill").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.role === state.role);
+        btn.hidden = Boolean(supabase);
       });
 
       const cartQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
@@ -1200,7 +1223,230 @@
       document.getElementById("modalBox").classList.remove("auth-modal");
     }
 
+    function authLayout(content) {
+      return `
+        <div class="auth-layout">
+          <aside class="auth-wallpaper">
+            <div class="auth-wallpaper-brand">
+              <div class="brand-logo">JQ</div>
+              <span>JAQARIZ</span>
+            </div>
+            <div class="auth-wallpaper-copy">
+              <h3>Enter the Jaqariz network.</h3>
+              <p>Community, creativity, services, coaching, and commerce in one connected space.</p>
+            </div>
+          </aside>
+          <div class="auth-form">${content}</div>
+        </div>
+      `;
+    }
+
+    function setAuthMessage(box, message, isError = false) {
+      const element = box.querySelector("#authMessage");
+      if (!element) return;
+      element.textContent = message;
+      element.classList.toggle("error", isError);
+    }
+
+    function openSupabaseAuthModal() {
+      document.getElementById("modalBox").classList.add("auth-modal");
+      const content = authSession
+        ? `
+          <p>Signed in as <strong>${esc(authSession.user.email || authSession.user.phone || "your account")}</strong>.</p>
+          <p>Your passkey uses this device’s PIN, biometrics, or security key. You can add more than one passkey.</p>
+          <button class="btn btn-primary" id="registerPasskeyBtn" style="width:100%;">＋ Add a passkey</button>
+          <p class="auth-message" id="authMessage" aria-live="polite"></p>
+          <h3 style="font-size:15px;margin-top:16px;">Your passkeys</h3>
+          <div class="auth-passkey-list" id="authPasskeyList"><p>Loading passkeys…</p></div>
+          <div style="display:flex;justify-content:flex-end;">
+            <button class="btn btn-ghost" id="authSignOutBtn">Sign Out</button>
+          </div>
+        `
+        : `
+          <p>Sign in without your phone using a passkey saved on this device, or in your password manager.</p>
+          <button class="btn btn-primary" id="signInPasskeyBtn" style="width:100%;">🔐 Sign in with a passkey</button>
+          <p class="auth-message" id="authMessage" aria-live="polite"></p>
+          <div style="border-top:1px solid var(--border);margin:18px 0;padding-top:18px;">
+            <p>To add your first passkey, sign in to an existing confirmed account by email.</p>
+            <div class="field">
+              <label for="authEmail">Account email</label>
+              <input class="input" id="authEmail" type="email" autocomplete="email" required />
+            </div>
+            <button class="btn btn-ghost" id="sendEmailLinkBtn" style="width:100%;">Send email sign-in link</button>
+          </div>
+        `;
+
+      openModal(authSession ? "Account & Passkeys" : "Sign In", authLayout(content), box => {
+        if (authSession) {
+          box.querySelector("#registerPasskeyBtn").onclick = async event => {
+            const button = event.currentTarget;
+            button.disabled = true;
+            try {
+              const { error } = await supabase.auth.registerPasskey();
+              if (error) {
+                setAuthMessage(box, error.message, true);
+                return;
+              }
+              setAuthMessage(box, "Passkey added. You can use it the next time you sign in.");
+              await refreshPasskeyList(box);
+            } catch (error) {
+              setAuthMessage(box, error.message || "Could not add a passkey.", true);
+            } finally {
+              button.disabled = false;
+            }
+          };
+          box.querySelector("#authSignOutBtn").onclick = async () => {
+            try {
+              const { error } = await supabase.auth.signOut();
+              if (error) {
+                setAuthMessage(box, error.message, true);
+                return;
+              }
+              closeModal();
+            } catch (error) {
+              setAuthMessage(box, error.message || "Could not sign out.", true);
+            }
+          };
+          refreshPasskeyList(box);
+          return;
+        }
+
+        const passkeyButton = box.querySelector("#signInPasskeyBtn");
+        passkeyButton.onclick = async () => {
+          passkeyButton.disabled = true;
+          setAuthMessage(box, "Follow your device’s passkey prompt.");
+          try {
+            const { data, error } = await supabase.auth.signInWithPasskey();
+            if (error) {
+              setAuthMessage(box, error.message, true);
+              return;
+            }
+            applyAuthSession(data.session);
+            closeModal();
+            renderAll();
+            toast("Signed in with your passkey.");
+          } catch (error) {
+            setAuthMessage(box, error.message || "Could not sign in with a passkey.", true);
+          } finally {
+            passkeyButton.disabled = false;
+          }
+        };
+        box.querySelector("#sendEmailLinkBtn").onclick = async event => {
+          const email = box.querySelector("#authEmail").value.trim();
+          if (!email) {
+            setAuthMessage(box, "Enter the email address for your existing account.", true);
+            return;
+          }
+          const button = event.currentTarget;
+          button.disabled = true;
+          try {
+            const { error } = await supabase.auth.signInWithOtp({
+              email,
+              options: {
+                shouldCreateUser: false,
+                emailRedirectTo: window.location.origin,
+              },
+            });
+            if (error) {
+              setAuthMessage(box, error.message, true);
+              return;
+            }
+            setAuthMessage(box, "Check your email for a sign-in link. After signing in, open your profile menu and choose Add a passkey.");
+          } catch (error) {
+            setAuthMessage(box, error.message || "Could not send the email sign-in link.", true);
+          } finally {
+            button.disabled = false;
+          }
+        };
+      });
+    }
+
+    async function refreshPasskeyList(box) {
+      const list = box.querySelector("#authPasskeyList");
+      if (!list) return;
+      try {
+        const { data, error } = await supabase.auth.passkey.list();
+        if (error) {
+          list.textContent = error.message;
+          return;
+        }
+        if (!data?.length) {
+          list.innerHTML = "<p>No passkeys registered yet.</p>";
+          return;
+        }
+        list.innerHTML = data.map(passkey => `
+          <div class="auth-passkey-item">
+            <span>${esc(passkey.friendly_name || "Passkey")}<br><small>${esc(new Date(passkey.created_at).toLocaleDateString())}</small></span>
+            <button class="btn btn-sm btn-ghost" data-delete-passkey="${esc(passkey.id)}">Remove</button>
+          </div>
+        `).join("");
+        list.querySelectorAll("[data-delete-passkey]").forEach(button => {
+          button.onclick = async () => {
+            button.disabled = true;
+            try {
+              const { error: deleteError } = await supabase.auth.passkey.delete({
+                passkeyId: button.dataset.deletePasskey,
+              });
+              if (deleteError) {
+                setAuthMessage(box, deleteError.message, true);
+                return;
+              }
+              setAuthMessage(box, "Passkey removed.");
+              await refreshPasskeyList(box);
+            } catch (error) {
+              setAuthMessage(box, error.message || "Could not remove this passkey.", true);
+            } finally {
+              button.disabled = false;
+            }
+          };
+        });
+      } catch (error) {
+        list.textContent = error.message || "Could not load passkeys.";
+      }
+    }
+
+    function applyAuthSession(session) {
+      authSession = session;
+      if (!supabase) return;
+      if (!session) {
+        state.role = "guest";
+        return;
+      }
+      const user = session.user;
+      state.user.email = user.email || user.phone || state.user.email;
+      state.role = "member";
+      saveState();
+    }
+
+    async function initializeAuth() {
+      if (!supabase) {
+        renderAll();
+        return;
+      }
+      state.role = "guest";
+      supabase.auth.onAuthStateChange((_event, session) => {
+        applyAuthSession(session);
+        renderAll();
+      });
+      renderAll();
+      try {
+        const { data, error } = await supabase.auth.getSession();
+        if (error) {
+          toast(`Could not restore your sign-in: ${error.message}`);
+          return;
+        }
+        applyAuthSession(data.session);
+        renderAll();
+      } catch (error) {
+        toast(`Could not restore your sign-in: ${error.message || "Unknown error"}`);
+      }
+    }
+
     function openAuthModal() {
+      if (supabase) {
+        openSupabaseAuthModal();
+        return;
+      }
       document.getElementById("modalBox").classList.add("auth-modal");
       openModal(state.role === "guest" ? "Sign In / Join Community" : "Account Session", `
         <div class="auth-layout">
@@ -1215,6 +1461,7 @@
             </div>
           </aside>
           <div class="auth-form">
+            <p><strong>Demo sign-in only:</strong> This page does not authenticate accounts unless Supabase is configured. Add the project settings to enable passkeys.</p>
             <p>Choose a <strong>Guest</strong>, <strong>Member</strong>, or <strong>Admin</strong> account view to continue.</p>
             <div class="field">
               <label>Display Name</label>
@@ -1473,7 +1720,12 @@
 
       el.querySelectorAll("[data-go]").forEach(b => b.onclick = () => navigate(b.dataset.go));
       const guestBtn = el.querySelector("#guestSignInBtn");
-      if (guestBtn) guestBtn.onclick = () => { state.role = "member"; saveState(); renderAll();
+      if (guestBtn) guestBtn.onclick = () => {
+        if (supabase) {
+          openAuthModal();
+          return;
+        }
+        state.role = "member"; saveState(); renderAll();
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     } toast("Signed in as Member!"); };
@@ -1923,15 +2175,56 @@
           </div>
         </div>
       `;
-      const ask = (text) => {
-        if (!text) return;
-        state.holyAiHistory.push({ from: "me", text, time: "Just now" });
-        const lower = text.toLowerCase();
-        let reply = "Stay rooted in consistency and faith. Proverbs 16:3 reminds us: 'Commit to the Lord whatever you do, and he will establish your plans.' Break today's biggest goal into one clear 25-minute action step right now.";
-        if (lower.includes("strength") || lower.includes("scripture")) reply = "Isaiah 41:10 — 'So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you.' Keep moving forward with courage today.";
-        else if (lower.includes("prayer") || lower.includes("business")) reply = "Prayer for your business: Lord, grant wisdom, integrity, and favor over every project, client, and creative gift. Guard our focus and let our work serve others with excellence. Amen.";
-        else if (lower.includes("proverbs")) reply = "Proverbs 3:5-6 teaches us to trust God wholeheartedly rather than leaning only on our own limited view. When you submit your decisions first, your path becomes clearer one step at a time.";
-        state.holyAiHistory.push({ from: "them", text: reply, time: "Just now" });
+      const ask = async (text) => {
+        const message = text.trim();
+        if (!message) return;
+
+        state.holyAiHistory.push({ from: "me", text: message, time: "Just now" });
+        const sendButton = el.querySelector("#holySend");
+        const input = el.querySelector("#holyInput");
+        if (sendButton) {
+          sendButton.disabled = true;
+          sendButton.textContent = "Thinking…";
+        }
+        if (input) input.disabled = true;
+
+        let reply;
+        const isCEO = authSession?.user?.email?.toLowerCase() === "ceo@jaqariz.com";
+        if (supabase && isCEO) {
+          try {
+            const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+            if (sessionError || !sessionData.session) {
+              throw new Error("Sign in again before using JARVISJAQARIZ Gov.");
+            }
+            const history = state.holyAiHistory
+              .slice(-12)
+              .filter((entry) => entry.from === "me" || entry.from === "them")
+              .map((entry) => ({
+                role: entry.from === "me" ? "user" : "assistant",
+                content: entry.text,
+              }));
+            const { data, error } = await supabase.functions.invoke("gov-assistant", {
+              body: { message, history: history.slice(0, -1) },
+            });
+            if (error) {
+              throw new Error(data?.error || error.message || "The assistant request failed.");
+            }
+            reply = data?.reply;
+            if (typeof reply !== "string" || !reply.trim()) {
+              throw new Error("The assistant returned an empty response.");
+            }
+          } catch (error) {
+            reply = `The assistant could not answer: ${error.message || "Unknown error"}`;
+          }
+        } else {
+          const lower = message.toLowerCase();
+          reply = "Stay rooted in consistency and faith. Proverbs 16:3 reminds us to commit our work to the Lord. Break today's biggest goal into one clear 25-minute action step.";
+          if (lower.includes("strength") || lower.includes("scripture")) reply = "For strength and courage, meditate on Isaiah 41:10 and ask God to guide your next faithful step. Keep moving forward with wisdom, courage, and community support.";
+          else if (lower.includes("prayer") || lower.includes("business")) reply = "Prayer for your business: Lord, grant wisdom, integrity, and favor over every project, client, and creative gift. Guard our focus and let our work serve others with excellence. Amen.";
+          else if (lower.includes("proverbs")) reply = "Proverbs 3:5-6 teaches us to trust God rather than relying only on our own limited view. Bring decisions to prayer, seek wise counsel, and take the next faithful step.";
+        }
+
+        state.holyAiHistory.push({ from: "them", text: reply.trim(), time: "Just now" });
         saveState();
         renderHolyAI(el);
       };
@@ -2381,6 +2674,10 @@
 
     document.querySelectorAll(".role-pill").forEach(btn => {
       btn.onclick = () => {
+        if (supabase) {
+          openAuthModal();
+          return;
+        }
         state.role = btn.dataset.role;
         if (state.role !== "admin" && (currentPage === "admin-dashboard" || currentPage === "moderation")) {
           currentPage = "feed";
@@ -2412,7 +2709,7 @@
       if (NAV_GROUPS.flatMap(g => g.items).some(i => i.id === initial)) currentPage = initial;
     }
 
-    renderAll();
+    initializeAuth();
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
