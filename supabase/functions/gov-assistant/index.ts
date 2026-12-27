@@ -1,7 +1,7 @@
 import { withSupabase } from "npm:@supabase/server@1.10.0";
 
 const CEO_EMAIL = "ceo@jaqariz.com";
-const DEFAULT_MODEL = "gemini-flash-latest";
+const DEFAULT_MODEL = "gemini-3.8-flash";
 const MAX_MESSAGE_LENGTH = 4000;
 const MAX_MEMORY_CONTEXT = 5;
 const MEMORY_CONTENT_LIMIT = 1200;
@@ -13,6 +13,20 @@ type Memory = {
 
 function jsonError(error: string, status: number) {
   return Response.json({ error }, { status });
+}
+
+function geminiErrorMessage(payload: unknown) {
+  if (typeof payload !== "object" || payload === null || !("error" in payload)) {
+    return undefined;
+  }
+  const error = payload.error;
+  if (typeof error !== "object" || error === null || !("message" in error)) {
+    return undefined;
+  }
+  const message = error.message;
+  return typeof message === "string"
+    ? message.replace(/[\r\n\t]+/g, " ").slice(0, 400)
+    : undefined;
 }
 
 function terms(value: string) {
@@ -142,14 +156,21 @@ export default {
     }
 
     if (!geminiResponse.ok) {
-      console.error("Gemini API returned an error:", geminiResponse.status);
+      let providerMessage: string | undefined;
+      try {
+        providerMessage = geminiErrorMessage(await geminiResponse.json());
+      } catch (error) {
+        console.error("Could not parse Gemini API error response:", error);
+      }
+      const details = providerMessage ? `: ${providerMessage}` : "";
+      console.error("Gemini API returned an error:", geminiResponse.status, providerMessage);
       if (geminiResponse.status === 429) {
-        return jsonError("Gemini is rate-limited or out of quota. Check the Google AI project quota.", 502);
+        return jsonError(`Gemini is rate-limited or out of quota. Check the Google AI project quota.${details}`, 502);
       }
       if (geminiResponse.status === 401 || geminiResponse.status === 403) {
-        return jsonError("Gemini rejected the API key or the selected model is not enabled.", 502);
+        return jsonError(`Gemini rejected the API key or the selected model is not enabled.${details}`, 502);
       }
-      return jsonError(`Gemini returned an error (HTTP ${geminiResponse.status}).`, 502);
+      return jsonError(`Gemini returned an error (HTTP ${geminiResponse.status})${details}.`, 502);
     }
 
     let result: {
