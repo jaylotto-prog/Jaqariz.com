@@ -1,6 +1,6 @@
 import { withSupabase } from "npm:@supabase/server@1.10.0";
 const CEO_EMAIL = "ceo@jaqariz.com";
-const DEFAULT_MODEL = "gemini-2.5-flash";
+const DEFAULT_MODEL = "gemini-helium";
 const MAX_MESSAGE_LENGTH = 4000;
 const MAX_MEMORY_CONTEXT = 5;
 const MEMORY_CONTENT_LIMIT = 1200;
@@ -145,7 +145,7 @@ export default {
     const controller = new AbortController();
     const timeout = setTimeout(()=>controller.abort(), GEMINI_TIMEOUT_MS);
     try {
-      geminiResponse = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+      geminiResponse = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -153,26 +153,13 @@ export default {
         },
         signal: controller.signal,
         body: JSON.stringify({
-          systemInstruction: {
-            parts: [
-              {
-                text: systemInstruction
-              }
-            ]
+          model,
+          input: `${conversationContext}${memoryContext}\n\nCEO: ${message}\nAssistant:`,
+          system_instruction: systemInstruction,
+          generation_config: {
+            max_output_tokens: 2048
           },
-          contents: [
-            {
-              role: "user",
-              parts: [
-                {
-                  text: `${conversationContext}${memoryContext}\n\nCEO: ${message}\nAssistant:`
-                }
-              ]
-            }
-          ],
-          generationConfig: {
-            maxOutputTokens: 2048
-          }
+          store: false
         })
       });
     } catch (error) {
@@ -207,7 +194,8 @@ export default {
     } catch  {
       return jsonError("Gemini returned an invalid response.", 502);
     }
-    const reply = (result.candidates ?? []).flatMap((candidate)=>candidate.content?.parts ?? []).map((part)=>part.text).filter((text)=>typeof text === "string").join("\n").trim();
+    const stepText = (result.steps ?? []).filter((step)=>step.type === "model_output").flatMap((step)=>step.content ?? []).filter((part)=>part.type === "text" && typeof part.text === "string").map((part)=>part.text).join("\n").trim();
+    const reply = typeof result.output_text === "string" ? result.output_text.trim() : stepText;
     if (!reply) {
       return jsonError("Gemini returned no text. Please try again.", 502);
     }

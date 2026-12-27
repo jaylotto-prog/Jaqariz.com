@@ -37,7 +37,7 @@ Configure these values in the GitHub repository:
 - **Actions secret `GEMINI_API_KEY`**: a Gemini API key.
 - **Actions secret `SUPABASE_ACCESS_TOKEN`**: a scoped Supabase access token with `edge_functions_secrets_write` and `edge_functions_write`; `projects_read` may also be required.
 - Optional **Actions variable `SUPABASE_PROJECT_REF`**: defaults to the existing project ref `tnbuimvqrfnyvuojpzga`.
-- Optional **Actions variable `GEMINI_MODEL`**: model name; defaults to `gemini-2.5-flash`.
+- Optional **Actions variable `GEMINI_MODEL`**: model name; defaults to `gemini-helium`.
 
 Push changes to `main` under `supabase/functions/gov-assistant/` to deploy. The workflow transfers `GEMINI_API_KEY` from GitHub Secrets to Supabase Edge Function Secrets, then deploys the function. The key is never committed to the repository. A manual run is also available from the repository's **Actions** tab.
 
