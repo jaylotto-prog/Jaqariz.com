@@ -34,6 +34,10 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$SUPABASE_ACCESS_TOKEN" || { echo "Set the SUPABASE_ACCESS_TOKEN GitHub secret."; exit 1; }
+          case "$SUPABASE_ACCESS_TOKEN" in
+            sbp_*) ;;
+            *) echo "SUPABASE_ACCESS_TOKEN must be a Supabase personal access token beginning with sbp_."; exit 1 ;;
+          esac
           test -n "$GEMINI_API_KEY" || { echo "Set the GEMINI_API_KEY GitHub secret."; exit 1; }
           secret_file="$RUNNER_TEMP/gov-assistant-secrets.env"
           trap 'rm -f "$secret_file"' EXIT
