@@ -1,4 +1,4 @@
-name: Deploy CEO assistant
+name: Deploy CEO assistant to Supabase
 
 on:
   push:
