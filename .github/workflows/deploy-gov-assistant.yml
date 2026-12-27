@@ -1,0 +1,44 @@
+name: Deploy CEO assistant
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "supabase/functions/gov-assistant/**"
+      - "supabase/config.jsonc"
+      - ".github/workflows/deploy-gov-assistant.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: 3.8.0
+
+      - name: Set Gemini secret and deploy function
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF || 'tnbuimvqrfnyvuojpzga' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-flash-latest' }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_ACCESS_TOKEN" || { echo "Set the SUPABASE_ACCESS_TOKEN GitHub secret."; exit 1; }
+          test -n "$GEMINI_API_KEY" || { echo "Set the GEMINI_API_KEY GitHub secret."; exit 1; }
+          secret_file="$RUNNER_TEMP/gov-assistant-secrets.env"
+          trap 'rm -f "$secret_file"' EXIT
+          printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY" > "$secret_file"
+          chmod 600 "$secret_file"
+          printf 'GEMINI_MODEL=%s\n' "$GEMINI_MODEL" >> "$secret_file"
+          supabase secrets set --env-file "$secret_file" --remote="$SUPABASE_PROJECT_REF" --yes
+          supabase functions deploy gov-assistant --remote="$SUPABASE_PROJECT_REF" --yes
